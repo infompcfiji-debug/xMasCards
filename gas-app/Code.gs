@@ -18,7 +18,7 @@ const CONFIG = {
   EMAIL_SUBJECT: "Season's Greetings 2026–2027 | Ministry of Policing & Communications",
   // Set this to your GitHub Pages URL (e.g. 'https://YOUR_USERNAME.github.io/xMasCards/')
   // to send banner-free 3D cards to partners! Leave blank to use the GAS Web App URL.
-  PUBLIC_CARD_URL: '',
+  PUBLIC_CARD_URL: 'https://infompcfiji-debug.github.io/xMasCards/',
   // Optional: Paste a Google Sheet ID below to automatically log every dispatched partner card.
   LOG_SHEET_ID: ''
 };

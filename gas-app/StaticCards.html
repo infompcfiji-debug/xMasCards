@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+  <style>
+    :root {
+      --alabaster: #F2F3F0;
+      --ivory: #F8F6F1;
+      --ink-dark: #222629;
+      --crimson: #8C1628;
+      --crimson-bright: #B81D34;
+      --pine-mid: #2E5A42;
+      --gold: #C69C4E;
+      --gold-light: #EAD19E;
+      --signal-cyan: #5BC8E8;
+      --font-script: 'Alex Brush', 'Brush Script MT', cursive;
+      --font-brush: 'Caveat', 'Segoe Script', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background: #14171C;
+      color: #F4F6F8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1.25rem 3rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .gallery-header {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gallery-title-group h1 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: #F8F6F1;
+    }
+
+    .gallery-title-group p { font-size: 0.78rem; color: #9BA5B2; margin-top: 0.2rem; }
+
+    .option-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .tab-btn {
+      padding: 0.5rem 0.92rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+      color: #D0D7E0;
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active { background: var(--crimson); border-color: var(--crimson-bright); color: #FFF; }
+
+    .action-bar {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+    .action-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+
+    .recipient-input-inline {
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFF;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      width: 240px;
+    }
+
+    .action-btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.5rem 1rem; border-radius: 999px;
+      border: 1px solid rgba(198, 156, 78, 0.35);
+      background: rgba(198, 156, 78, 0.12);
+      color: #F4E6C8;
+      font-family: var(--font-sans); font-size: 0.74rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+    }
+    .action-btn.export-primary {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      border-color: rgba(234, 209, 158, 0.5);
+      color: #FFF9EE; font-weight: 600;
+    }
+    .action-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .export-status {
+      width: 100%; max-width: 1040px; display: none; margin-bottom: 1rem;
+      padding: 0.7rem 1rem; border-radius: 10px;
+      background: rgba(198, 156, 78, 0.14); border: 1px solid rgba(198, 156, 78, 0.42);
+      color: #F6E9CE; font-size: 0.76rem;
+    }
+    .export-status.show { display: block; }
+    .export-status.error { background: rgba(184, 29, 52, 0.22); border-color: rgba(235, 92, 114, 0.55); color: #FFE1E6; }
+
+    .cards-stage { width: 100%; max-width: 1040px; display: flex; flex-direction: column; align-items: center; gap: 2.25rem; }
+    .card-slot { width: 100%; display: none; flex-direction: column; align-items: center; gap: 0.7rem; }
+    .card-slot.visible { display: flex; }
+
+    .slot-caption {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.74rem; color: #9BA5B2;
+    }
+    .slot-caption strong { color: #EAECEF; font-weight: 500; }
+
+    .static-card {
+      position: relative; width: 100%; aspect-ratio: 3 / 2; min-height: 540px;
+      border-radius: 6px; overflow: hidden; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
+    }
+
+    .recipient-tag { display: none; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .recipient-tag.has-value { display: block; }
+
+    /* Shared Ministry Header */
+    .ministry-top { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.9rem; }
+    .crest-img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.16)); }
+    .ministry-label { text-align: left; }
+    .ministry-label strong { display: block; font-size: 0.96rem; line-height: 1.28; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 600; }
+
+    .tower-emblem { width: 78px; height: 92px; margin-bottom: 0.2rem; }
+    .bow-svg { width: 64px; height: 58px; margin-bottom: 0.6rem; }
+
+    /* OPTION 1: ALABASTER BOTANICAL */
+    .card-opt1 {
+      background: radial-gradient(circle at 28% 50%, #F7F8F6 0%, #EFF1EE 70%, #E7EAE6 100%);
+      color: var(--ink-dark);
+      display: grid; grid-template-columns: 64% 36%;
+    }
+    .opt1-content {
+      position: relative; z-index: 3; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 2.2rem 2rem 2rem 3rem;
+    }
+    .opt1-merry { font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 300; letter-spacing: 0.34em; text-transform: uppercase; color: #202428; margin-left: 0.34em; line-height: 1; }
+    .opt1-christmas { font-family: var(--font-script); font-size: clamp(3.5rem, 6.8vw, 5.2rem); color: #16191D; line-height: 0.88; margin: 0.05rem 0 0.3rem; }
+    .opt1-newyear { font-family: var(--font-brush); font-size: clamp(1.3rem, 2.3vw, 1.85rem); font-weight: 600; color: #3D4349; margin-bottom: 0.85rem; }
+    .opt1-body { max-width: 470px; font-size: clamp(0.76rem, 1.1vw, 0.86rem); line-height: 1.68; color: #484F56; margin-bottom: 1rem; }
+    .opt1-foot { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6B727A; font-weight: 500; }
+    .opt1-foot b { color: var(--crimson); font-weight: 600; }
+
+    .botanical-right {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 40%;
+      pointer-events: none; z-index: 2; display: flex; align-items: center; justify-content: flex-end;
+    }
+    .botanical-right svg { height: 104%; width: auto; }
+
+    /* OPTION 2: EXECUTIVE IVORY */
+    .card-opt2 {
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F8F5EE 65%, #EFE9DC 100%);
+      color: #1C232B; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      text-align: center; padding: 2.35rem 4rem 2.1rem;
+    }
+    .card-opt2::before { content: ''; position: absolute; inset: 16px; border: 1.5px solid rgba(198, 156, 78, 0.55); pointer-events: none; }
+    .card-opt2::after  { content: ''; position: absolute; inset: 22px; border: 1px solid rgba(140, 22, 40, 0.25); pointer-events: none; }
+    .corner-sprig { position: absolute; width: 200px; height: 200px; pointer-events: none; z-index: 1; }
+    .sprig-tl { top: 0; left: 0; }
+    .sprig-br { bottom: 0; right: 0; transform: rotate(180deg); }
+    .opt2-crest { width: 82px; height: 82px; object-fit: contain; }
+    .opt2-ministry { font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #172436; }
+    .opt2-christmas { font-family: var(--font-script); font-size: clamp(3.3rem, 6vw, 4.8rem); color: var(--crimson); line-height: 0.92; margin: 0.1rem 0 0.2rem; }
+    .opt2-newyear { font-family: var(--font-serif); font-style: italic; font-size: 1.5rem; color: #243447; margin-bottom: 0.85rem; }
+    .opt2-body { max-width: 620px; font-size: 0.84rem; line-height: 1.7; color: #46505A; margin-bottom: 1.05rem; }
+    .opt2-pillars {
+      display: inline-flex; align-items: center; gap: 1.2rem; padding: 0.5rem 1.35rem;
+      border-top: 1px solid rgba(198, 156, 78, 0.45); border-bottom: 1px solid rgba(198, 156, 78, 0.45);
+      font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #1F3147;
+    }
+
+    /* OPTION 3: MIDNIGHT PINE */
+    .card-opt3 {
+      background: radial-gradient(circle at 26% 35%, rgba(140, 22, 40, 0.25), transparent 58%), radial-gradient(circle at 75% 75%, rgba(27, 68, 48, 0.45), transparent 56%), linear-gradient(155deg, #0E1F2A 0%, #08131B 100%);
+      color: #F4F6F8; display: grid; grid-template-columns: 64% 36%;
+    }
+    .card-opt3::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(234, 209, 158, 0.22); pointer-events: none; z-index: 3; }
+    .opt3-merry { font-size: clamp(1.15rem, 2.2vw, 1.6rem); font-weight: 300; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-light); margin-left: 0.34em; line-height: 1; }
+    .opt3-christmas { font-family: var(--font-script); font-size: clamp(3.5rem, 6.8vw, 5.2rem); color: #F0D9A3; text-shadow: 0 2px 16px rgba(198, 156, 78, 0.28); line-height: 0.88; margin: 0.05rem 0 0.3rem; }
+    .opt3-newyear { font-family: var(--font-brush); font-size: clamp(1.3rem, 2.3vw, 1.85rem); font-weight: 600; color: #E5EDF4; margin-bottom: 0.85rem; }
+    .opt3-body { max-width: 470px; font-size: clamp(0.76rem, 1.1vw, 0.86rem); font-weight: 300; line-height: 1.68; color: #C7D4DF; margin-bottom: 1rem; }
+    .opt3-foot { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #9FB2C2; font-weight: 500; }
+    .opt3-foot b { color: var(--signal-cyan); font-weight: 600; }
+
+    /* OPTION 4: SIGNAL TOWER EXECUTIVE */
+    .card-opt4 {
+      background: radial-gradient(circle at 76% 48%, rgba(181, 31, 56, 0.36) 0%, rgba(92, 13, 27, 0.42) 38%, rgba(7, 20, 38, 0.98) 82%), linear-gradient(140deg, #09172A 0%, #1C0A15 55%, #071426 100%);
+      color: #F4F6F8; display: grid; grid-template-columns: 56% 44%;
+    }
+    .card-opt4::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(234, 209, 158, 0.28); pointer-events: none; z-index: 3; }
+    .opt4-right { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem 2.2rem 1.5rem 0.5rem; }
+
+    @media (max-width: 780px) {
+      .static-card { aspect-ratio: auto; min-height: 480px; }
+      .card-opt1, .card-opt3, .card-opt4 { grid-template-columns: 1fr; }
+      .botanical-right { opacity: 0.25; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 0.2in; }
+      body { background: #FFF !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .gallery-header, .action-bar, .slot-caption, .export-status { display: none !important; }
+      .cards-stage { max-width: 100%; gap: 0; }
+      .card-slot.visible { page-break-after: always; }
+      .static-card { box-shadow: none; border-radius: 0; width: 100%; height: 100vh; min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gallery-header">
+    <div class="gallery-title-group">
+      <h1>Static Season's Greeting Card Options</h1>
+      <p>Ministry of Policing &amp; Communications • 300 DPI Print &amp; PDF Ready (2026–2027)</p>
+    </div>
+    <div class="option-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-view="opt1">Option 1: Alabaster Wreath</button>
+      <button type="button" class="tab-btn" data-view="opt2">Option 2: Executive Ivory</button>
+      <button type="button" class="tab-btn" data-view="opt3">Option 3: Midnight Pine</button>
+      <button type="button" class="tab-btn" data-view="opt4">Option 4: Signal Tower</button>
+      <button type="button" class="tab-btn" data-view="all">Compare All 4</button>
+    </div>
+  </header>
+
+  <div class="action-bar">
+    <div class="action-group">
+      <input type="text" id="recipient-input" class="recipient-input-inline" value="<?= recipient ?>" placeholder="Optional: Add recipient name" maxlength="70" />
+    </div>
+    <div class="action-group">
+      <button type="button" class="action-btn export-primary" id="btn-export-png">
+        <span id="export-png-label">Export 300 DPI PNG</span>
+      </button>
+      <button type="button" class="action-btn" id="btn-print">Print / Save PDF</button>
+      <a href="<?= appUrl ?>" class="action-btn">3D Folding Cards →</a>
+      <a href="<?= appUrl ?>?page=admin" class="action-btn">Partner Dispatch →</a>
+    </div>
+  </div>
+
+  <div class="export-status" id="export-status" role="status" aria-live="polite"></div>
+
+  <main class="cards-stage">
+    <!-- OPTION 1: ALABASTER BOTANICAL -->
+    <div class="card-slot visible" id="slot-opt1">
+      <div class="slot-caption">
+        <span><strong>Option 1 — Alabaster Botanical Wreath</strong></span>
+        <span>Landscape 3:2 • 300 DPI Ready</span>
+      </div>
+      <article class="static-card card-opt1">
+        <div class="opt1-content">
+          <div class="ministry-top">
+            <? if (coatOfArmsUri) { ?><img src="<?!= coatOfArmsUri ?>" alt="Coat of Arms of Fiji" class="crest-img" /><? } ?>
+            <div class="ministry-label"><strong>Ministry of Policing<br />&amp; Communications</strong></div>
+          </div>
+
+          <svg class="tower-emblem" viewBox="0 0 110 125" fill="none" aria-hidden="true">
+            <path d="M39 14 A18 18 0 0 1 71 14" stroke="#2A6D8A" stroke-width="1.25" stroke-linecap="round" opacity="0.7" />
+            <path d="M44 19 A12 12 0 0 1 66 19" stroke="#2A6D8A" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+            <polygon points="55,6 57.2,13.5 65,16 57.2,18.5 55,26 52.8,18.5 45,16 52.8,13.5" fill="#C69C4E" />
+            <circle cx="55" cy="16" r="2.2" fill="#8C1628" />
+            <path d="M55 26 L30 98 L55 108 L80 98 Z" fill="rgba(140, 22, 40, 0.05)" stroke="#24303B" stroke-width="1.35" stroke-linejoin="round" />
+            <path d="M46 50 L68 72 M64 50 L42 72 M42 72 L75 94 M68 72 L35 94" stroke="#364655" stroke-width="0.95" opacity="0.7" />
+            <path d="M46 50 Q55 56 64 50" stroke="#C69C4E" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M40 72 Q55 80 70 72" stroke="#2A6D8A" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M33 95 Q55 104 77 95" stroke="#C69C4E" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="55" cy="53" r="3" fill="#B51F38" /><circle cx="55" cy="76" r="3.2" fill="#B51F38" />
+            <path d="M47 108 L55 104 L63 108 L63 114 C63 118 59.5 121 55 123 C50.5 121 47 118 47 114 Z" fill="#8C1628" stroke="#C69C4E" stroke-width="1" />
+          </svg>
+
+          <p class="recipient-tag" style="color:var(--crimson);" data-recipient-target></p>
+          <p class="opt1-merry">Merry</p>
+          <h2 class="opt1-christmas">Christmas</h2>
+          <p class="opt1-newyear">And Happy New Year 2027</p>
+          <p class="opt1-body">
+            May your Christmas be merry, safe, and bright, and may 2027 bring peace, unity,
+            and prosperity to every home and island as we continue safeguarding communities
+            and connecting our nation.
+          </p>
+
+          <svg class="bow-svg" viewBox="0 0 70 65" aria-hidden="true">
+            <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+            <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+            <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+            <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+            <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+          </svg>
+          <p class="opt1-foot"><b>Safer Communities</b> &nbsp;•&nbsp; Connected Nation &nbsp;•&nbsp; <b>Cyber Resilience</b></p>
+        </div>
+
+        <!-- Inline Botanical Right-Edge Wreath (Zero external dependencies) -->
+        <div class="botanical-right" aria-hidden="true">
+          <svg viewBox="0 0 260 520" fill="none">
+            <path d="M235 45 Q130 140 120 260 Q130 380 235 475" stroke="#1E3A2B" stroke-width="4" stroke-linecap="round" />
+            <path d="M180 88 L115 62 M180 88 L138 128 M148 155 L78 135 M148 155 L92 195 M126 235 L52 228 M126 235 L68 282 M136 320 L65 330 M136 320 L88 378 M172 405 L108 428 M172 405 L138 465 M215 455 L172 492" stroke="#29523B" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M200 105 L140 96 M168 180 L102 178 M152 260 L82 268 M160 345 L95 362 M195 425 L145 452" stroke="#457359" stroke-width="2.2" stroke-linecap="round" />
+            <ellipse cx="155" cy="128" rx="14" ry="9" transform="rotate(-30 155 128)" fill="#89A292" />
+            <ellipse cx="118" cy="205" rx="15" ry="9" transform="rotate(-15 118 205)" fill="#789182" />
+            <ellipse cx="114" cy="295" rx="15" ry="9" transform="rotate(18 114 295)" fill="#96AE9F" />
+            <ellipse cx="145" cy="382" rx="14" ry="9" transform="rotate(32 145 382)" fill="#7F9989" />
+            <path d="M210 150 Q200 285 218 455" stroke="#B79873" stroke-width="2.4" />
+            <circle cx="204" cy="215" r="18" fill="#A5172E" /><ellipse cx="198" cy="209" rx="5.5" ry="3.2" transform="rotate(-28 198 209)" fill="rgba(255,255,255,0.5)" />
+            <circle cx="192" cy="310" r="20" fill="#B81D34" /><ellipse cx="185" cy="303" rx="6" ry="3.5" transform="rotate(-28 185 303)" fill="rgba(255,255,255,0.5)" />
+            <circle cx="212" cy="355" r="17" fill="#8C1628" /><ellipse cx="206" cy="349" rx="5" ry="3" transform="rotate(-28 206 349)" fill="rgba(255,255,255,0.45)" />
+            <circle cx="204" cy="432" r="19" fill="#B81D34" /><ellipse cx="198" cy="425" rx="5.5" ry="3.2" transform="rotate(-28 198 425)" fill="rgba(255,255,255,0.5)" />
+          </svg>
+        </div>
+      </article>
+    </div>
+
+    <!-- OPTION 2: EXECUTIVE IVORY -->
+    <div class="card-slot" id="slot-opt2">
+      <div class="slot-caption">
+        <span><strong>Option 2 — Executive Ivory &amp; Crimson Crest</strong></span>
+        <span>Landscape 3:2 • 300 DPI Ready</span>
+      </div>
+      <article class="static-card card-opt2">
+        <svg class="corner-sprig sprig-tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+          <path d="M22 135 Q48 82 95 36" stroke="#224432" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M32 115 L14 96 M32 115 L54 114 M46 95 L28 74 M46 95 L70 96 M62 74 L46 52 M62 74 L86 76" stroke="#2E5A42" stroke-width="1.6" stroke-linecap="round" />
+          <ellipse cx="42" cy="84" rx="9" ry="5.5" transform="rotate(-35 42 84)" fill="#89A292" />
+          <circle cx="52" cy="54" r="9.5" fill="#A5172E" /><circle cx="75" cy="39" r="7" fill="#8C1628" />
+        </svg>
+        <svg class="corner-sprig sprig-br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+          <path d="M22 135 Q48 82 95 36" stroke="#224432" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M32 115 L14 96 M32 115 L54 114 M46 95 L28 74 M46 95 L70 96 M62 74 L46 52 M62 74 L86 76" stroke="#2E5A42" stroke-width="1.6" stroke-linecap="round" />
+          <ellipse cx="42" cy="84" rx="9" ry="5.5" transform="rotate(-35 42 84)" fill="#89A292" />
+          <circle cx="52" cy="54" r="9.5" fill="#A5172E" /><circle cx="75" cy="39" r="7" fill="#8C1628" />
+        </svg>
+
+        <header style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.45rem;">
+          <? if (coatOfArmsUri) { ?><img src="<?!= coatOfArmsUri ?>" alt="Coat of Arms of Fiji" class="opt2-crest" /><? } ?>
+          <span class="opt2-ministry">Ministry of Policing and Communications</span>
+        </header>
+
+        <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;">
+          <p class="recipient-tag" style="color:var(--crimson);" data-recipient-target></p>
+          <p class="opt1-merry" style="font-size:1rem;">Merry</p>
+          <h2 class="opt2-christmas">Christmas</h2>
+          <p class="opt2-newyear">&amp; a Safe, Connected New Year 2027</p>
+          <p class="opt2-body">
+            With heartfelt gratitude to our communities, officers, telecommunications partners, and public servants.
+            May the spirit of Christmas bring lasting peace to every household and inspire a secure, inclusive,
+            and resilient digital future for all Fijians in 2027.
+          </p>
+          <div class="opt2-pillars">
+            <span>Safer Communities</span><span style="color:var(--crimson);">✦</span><span>Connected Nation</span><span style="color:var(--crimson);">✦</span><span>Cyber Resilience</span>
+          </div>
+        </div>
+
+        <footer style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.3rem;">
+          <span style="font-size:0.72rem;font-weight:500;color:#2C3743;">The Honourable Minister, Permanent Secretary, Management &amp; Staff</span>
+          <span style="font-size:0.62rem;letter-spacing:0.24em;color:var(--crimson);font-weight:600;">SEASON'S GREETINGS • 2026 — 2027</span>
+        </footer>
+      </article>
+    </div>
+
+    <!-- OPTION 3: MIDNIGHT PINE -->
+    <div class="card-slot" id="slot-opt3">
+      <div class="slot-caption">
+        <span><strong>Option 3 — Midnight Pine &amp; Crimson Gold</strong></span>
+        <span>Landscape 3:2 • 300 DPI Ready</span>
+      </div>
+      <article class="static-card card-opt3">
+        <div class="opt1-content">
+          <div class="ministry-top">
+            <? if (coatOfArmsUri) { ?><img src="<?!= coatOfArmsUri ?>" alt="Coat of Arms of Fiji" class="crest-img" /><? } ?>
+            <div class="ministry-label"><strong style="color:#F4F6F8;">Ministry of Policing<br />&amp; Communications</strong></div>
+          </div>
+
+          <svg class="tower-emblem" viewBox="0 0 110 125" fill="none" aria-hidden="true">
+            <path d="M39 14 A18 18 0 0 1 71 14" stroke="#5BC8E8" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+            <polygon points="55,6 57.2,13.5 65,16 57.2,18.5 55,26 52.8,18.5 45,16 52.8,13.5" fill="#F0D9A3" />
+            <path d="M55 26 L30 98 L55 108 L80 98 Z" fill="rgba(181, 31, 56, 0.14)" stroke="#EAD19E" stroke-width="1.3" stroke-linejoin="round" />
+            <path d="M46 50 L68 72 M64 50 L42 72 M42 72 L75 94 M68 72 L35 94" stroke="rgba(234, 209, 158, 0.5)" stroke-width="0.95" />
+            <path d="M46 50 Q55 56 64 50" stroke="#F0D9A3" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M40 72 Q55 80 70 72" stroke="#5BC8E8" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="55" cy="53" r="3" fill="#D92642" /><circle cx="55" cy="76" r="3.2" fill="#D92642" />
+            <path d="M47 108 L55 104 L63 108 L63 114 C63 118 59.5 121 55 123 C50.5 121 47 118 47 114 Z" fill="#8C1628" stroke="#EAD19E" stroke-width="1" />
+          </svg>
+
+          <p class="recipient-tag" style="color:var(--signal-cyan);" data-recipient-target></p>
+          <p class="opt3-merry">Merry</p>
+          <h2 class="opt3-christmas">Christmas</h2>
+          <p class="opt3-newyear">And Happy New Year 2027</p>
+          <p class="opt3-body">
+            Wishing our communities, officers, and partners across Fiji a peaceful Christmas
+            and a bright, secure 2027—united by trusted policing, inclusive island connectivity,
+            and national cyber resilience.
+          </p>
+
+          <svg class="bow-svg" viewBox="0 0 70 65" aria-hidden="true">
+            <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+            <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+            <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+            <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+            <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+          </svg>
+          <p class="opt3-foot">Safer Communities &nbsp;•&nbsp; <b>Connected Nation</b> &nbsp;•&nbsp; Cyber Resilience</p>
+        </div>
+
+        <div class="botanical-right" aria-hidden="true">
+          <svg viewBox="0 0 260 520" fill="none">
+            <path d="M235 45 Q130 140 120 260 Q130 380 235 475" stroke="#224A36" stroke-width="4" stroke-linecap="round" />
+            <path d="M180 88 L115 62 M180 88 L138 128 M148 155 L78 135 M148 155 L92 195 M126 235 L52 228 M126 235 L68 282 M136 320 L65 330 M136 320 L88 378 M172 405 L108 428 M172 405 L138 465" stroke="#31684B" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M200 105 L140 96 M168 180 L102 178 M152 260 L82 268 M160 345 L95 362" stroke="#D8B46E" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+            <circle cx="204" cy="215" r="18" fill="#A5172E" /><ellipse cx="198" cy="209" rx="5.5" ry="3.2" transform="rotate(-28 198 209)" fill="rgba(255,255,255,0.45)" />
+            <circle cx="192" cy="310" r="20" fill="#B81D34" /><ellipse cx="185" cy="303" rx="6" ry="3.5" transform="rotate(-28 185 303)" fill="rgba(255,255,255,0.45)" />
+            <circle cx="204" cy="432" r="19" fill="#B81D34" />
+          </svg>
+        </div>
+      </article>
+    </div>
+
+    <!-- OPTION 4: SIGNAL TOWER EXECUTIVE -->
+    <div class="card-slot" id="slot-opt4">
+      <div class="slot-caption">
+        <span><strong>Option 4 — Signal Tower &amp; Crimson Crest</strong></span>
+        <span>Landscape 3:2 • 300 DPI Ready</span>
+      </div>
+      <article class="static-card card-opt4">
+        <div class="opt1-content" style="padding:2.2rem 1.8rem 2rem 2.8rem;">
+          <div class="ministry-top">
+            <? if (coatOfArmsUri) { ?><img src="<?!= coatOfArmsUri ?>" alt="Coat of Arms of Fiji" class="crest-img" /><? } ?>
+            <div class="ministry-label"><strong style="color:#F4F6F8;">Ministry of Policing<br />&amp; Communications</strong></div>
+          </div>
+          <p class="recipient-tag" style="color:var(--signal-cyan);" data-recipient-target></p>
+          <p class="opt3-merry">Merry</p>
+          <h2 class="opt3-christmas">Christmas</h2>
+          <p class="opt3-newyear">And Happy New Year 2027</p>
+          <p class="opt3-body">
+            Wishing our communities, dedicated officers, telecommunications partners, and public servants
+            a peaceful Christmas and a safe, connected 2027—united by public trust, inclusive island
+            connectivity, and national cyber resilience.
+          </p>
+          <svg class="bow-svg" viewBox="0 0 70 65" aria-hidden="true">
+            <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+            <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+            <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+            <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+            <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+          </svg>
+          <p class="opt3-foot">Safer Communities &nbsp;•&nbsp; <b>Connected Nation</b> &nbsp;•&nbsp; Cyber Resilience</p>
+        </div>
+
+        <div class="opt4-right" aria-hidden="true">
+          <svg style="width:100%;max-width:335px;height:auto;" viewBox="0 0 360 390" fill="none">
+            <defs>
+              <linearGradient id="g5Gold" x1="180" y1="30" x2="180" y2="350" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF3D6" /><stop offset="50%" stop-color="#D8B46E" /><stop offset="100%" stop-color="#9A7638" />
+              </linearGradient>
+              <linearGradient id="g5Crim" x1="180" y1="78" x2="180" y2="328" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#B51F38" stop-opacity="0.34" /><stop offset="100%" stop-color="#071426" stop-opacity="0.55" />
+              </linearGradient>
+            </defs>
+            <circle cx="180" cy="212" r="140" stroke="rgba(243,223,178,0.16)" stroke-width="1" stroke-dasharray="3 6" />
+            <ellipse cx="180" cy="215" rx="146" ry="44" transform="rotate(-18 180 215)" stroke="#5BC8E8" stroke-width="1.4" stroke-opacity="0.75" />
+            <ellipse cx="180" cy="222" rx="134" ry="38" transform="rotate(14 180 222)" stroke="rgba(243,223,178,0.4)" stroke-width="1" stroke-dasharray="4 6" />
+            <path d="M180 78 L112 292 L180 326 L248 292 Z" fill="url(#g5Crim)" stroke="url(#g5Gold)" stroke-width="1.35" />
+            <line x1="180" y1="78" x2="180" y2="338" stroke="url(#g5Gold)" stroke-width="1.1" stroke-opacity="0.55" />
+            <path d="M155 142 Q180 156 205 142" stroke="#F3DFB2" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M138 192 Q180 212 222 192" stroke="#5BC8E8" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M120 246 Q180 272 240 246" stroke="#F3DFB2" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M102 296 Q180 326 258 296" stroke="#5BC8E8" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="180" cy="150" r="5" fill="#D92642" stroke="#F3DFB2" stroke-width="1" />
+            <circle cx="180" cy="202" r="5.4" fill="#D92642" stroke="#F3DFB2" stroke-width="1" />
+            <circle cx="158" cy="257" r="4.6" fill="#D92642" stroke="#F3DFB2" stroke-width="1" />
+            <circle cx="202" cy="257" r="4.6" fill="#D92642" stroke="#F3DFB2" stroke-width="1" />
+            <circle cx="180" cy="311" r="5.4" fill="#D92642" stroke="#F3DFB2" stroke-width="1.1" />
+            <path d="M164 334 L180 326 L196 334 L196 347 C196 356 189 363 180 367 C171 363 164 356 164 347 Z" fill="#5C0D1B" stroke="url(#g5Gold)" stroke-width="1.5" />
+            <path d="M174 347 L178.5 351.5 L187 342.5" stroke="#F3DFB2" stroke-width="1.7" stroke-linecap="round" />
+            <polygon points="180,30 185,49 204,56 185,63 180,82 175,63 156,56 175,49" fill="url(#g5Gold)" />
+            <circle cx="180" cy="56" r="3.4" fill="#8B1528" stroke="#FFF3D6" stroke-width="1.2" />
+          </svg>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const slots = {
+        opt1: document.getElementById('slot-opt1'),
+        opt2: document.getElementById('slot-opt2'),
+        opt3: document.getElementById('slot-opt3'),
+        opt4: document.getElementById('slot-opt4')
+      };
+      let currentView = 'opt1';
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentView = btn.dataset.view;
+          tabs.forEach((b) => b.classList.toggle('active', b === btn));
+          Object.entries(slots).forEach(([k, el]) => el.classList.toggle('visible', currentView === 'all' || currentView === k));
+        });
+      });
+
+      const recipientInput = document.getElementById('recipient-input');
+      const targets = document.querySelectorAll('[data-recipient-target]');
+      function updateRecipient(v) {
+        const clean = v.trim();
+        targets.forEach((el) => {
+          el.textContent = clean ? `To: ${clean}` : '';
+          el.classList.toggle('has-value', Boolean(clean));
+        });
+      }
+      recipientInput.addEventListener('input', (e) => updateRecipient(e.target.value));
+      if (recipientInput.value) updateRecipient(recipientInput.value);
+
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      const exportBtn = document.getElementById('btn-export-png');
+      const exportLabel = document.getElementById('export-png-label');
+      const exportStatus = document.getElementById('export-status');
+
+      async function capturePng(el, name) {
+        await document.fonts.ready;
+        const c = await window.html2canvas(el, { scale: 3.5, useCORS: true, allowTaint: false, backgroundColor: null, logging: false });
+        const a = document.createElement('a');
+        a.download = name;
+        a.href = c.toDataURL('image/png', 1.0);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return `${c.width}×${c.height}px`;
+      }
+
+      exportBtn.addEventListener('click', async () => {
+        if (typeof window.html2canvas !== 'function') {
+          exportStatus.textContent = 'PNG export library is loading. You can also use "Print / Save PDF".';
+          exportStatus.className = 'export-status show error';
+          return;
+        }
+        exportBtn.disabled = true;
+        exportLabel.textContent = 'Rendering 300 DPI...';
+        try {
+          if (currentView === 'all') {
+            for (const k of ['opt1', 'opt2', 'opt3', 'opt4']) {
+              await capturePng(document.querySelector(`#slot-${k} .static-card`), `MPC-Christmas-2027-${k.toUpperCase()}-300DPI.png`);
+            }
+            exportStatus.textContent = 'Exported all 4 static cards at 300 DPI PNG!';
+          } else {
+            const dim = await capturePng(document.querySelector(`#slot-${currentView} .static-card`), `MPC-Christmas-2027-${currentView.toUpperCase()}-300DPI.png`);
+            exportStatus.textContent = `Exported 300 DPI PNG (${dim}) — ready for printing.`;
+          }
+          exportStatus.className = 'export-status show';
+        } catch (err) {
+          exportStatus.textContent = 'Export error: ' + err.message;
+          exportStatus.className = 'export-status show error';
+        } finally {
+          exportBtn.disabled = false;
+          exportLabel.textContent = 'Export 300 DPI PNG';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Static Card Options | Ministry of Policing and Communications — Christmas 2026 &amp; New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+  <style>
+    :root {
+      --alabaster: #F2F3F0;
+      --ivory: #F8F6F1;
+      --ink-dark: #222629;
+      --ink-muted: #525960;
+      --crimson: #8C1628;
+      --crimson-bright: #B81D34;
+      --crimson-deep: #5B0B18;
+      --pine-dark: #1B3B2B;
+      --pine-mid: #2E5A42;
+      --eucalyptus: #7B9686;
+      --gold: #C69C4E;
+      --gold-light: #EAD19E;
+      --midnight: #0B1B24;
+      --signal-cyan: #5BC8E8;
+
+      --font-script: 'Alex Brush', 'Brush Script MT', cursive;
+      --font-brush: 'Caveat', 'Segoe Script', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background: #14171C;
+      color: #F4F6F8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1.25rem 3rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       TOP GALLERY BAR (HIDDEN IN PRINT)
+       ============================================================ */
+    .gallery-header {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gallery-title-group h1 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: #F8F6F1;
+      letter-spacing: 0.01em;
+    }
+
+    .gallery-title-group p {
+      font-size: 0.78rem;
+      color: #9BA5B2;
+      margin-top: 0.2rem;
+    }
+
+    .option-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #D0D7E0;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(198, 156, 78, 0.55);
+      color: #FFF;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      color: #FFF;
+    }
+
+    .action-bar {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .recipient-input-inline {
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFF;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      width: 240px;
+    }
+
+    .recipient-input-inline::placeholder {
+      color: #8C96A4;
+    }
+
+    .recipient-input-inline:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(198, 156, 78, 0.35);
+      background: rgba(198, 156, 78, 0.12);
+      color: #F4E6C8;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(198, 156, 78, 0.24);
+      border-color: var(--gold);
+    }
+
+    /* ============================================================
+       CARDS CONTAINER
+       ============================================================ */
+    .cards-stage {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .card-slot {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-slot.visible {
+      display: flex;
+    }
+
+    .slot-caption {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #9BA5B2;
+      letter-spacing: 0.04em;
+    }
+
+    .slot-caption strong {
+      color: #EAECEF;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       SHARED STATIC CARD FRAME (16:11 EDITORIAL LANDSCAPE)
+       ============================================================ */
+    .static-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      min-height: 540px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
+    }
+
+    .recipient-tag {
+      display: none;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .recipient-tag.has-value {
+      display: block;
+    }
+
+    /* ============================================================
+       OPTION 1: ALABASTER BOTANICAL WREATH (CLOSEST TO REFERENCE)
+       ============================================================ */
+    .card-opt1 {
+      background:
+        url('assets/wreath-light.jpg') right center / cover no-repeat,
+        #F2F3F0;
+      color: var(--ink-dark);
+      display: grid;
+      grid-template-columns: 62% 38%;
+    }
+
+    /* Subtle paper grain overlay */
+    .card-opt1::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.025) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .opt1-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.25rem 2.2rem 2rem 3.2rem;
+    }
+
+    .opt1-ministry-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .opt1-crest {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.14));
+    }
+
+    .opt1-ministry-label {
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    .opt1-ministry-label span {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .opt1-ministry-label strong {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.28;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #1C232B;
+      font-weight: 600;
+    }
+
+    /* Communications Tower Christmas Tree Emblem */
+    .sketch-tree {
+      width: 78px;
+      height: 92px;
+      margin-bottom: 0.25rem;
+    }
+
+    .opt1-merry {
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      font-weight: 300;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #202428;
+      margin-left: 0.34em;
+      line-height: 1;
+    }
+
+    .opt1-christmas {
+      font-family: var(--font-script);
+      font-size: clamp(3.6rem, 7vw, 5.4rem);
+      font-weight: 400;
+      color: #16191D;
+      line-height: 0.88;
+      margin: 0.05rem 0 0.35rem;
+    }
+
+    .opt1-newyear {
+      font-family: var(--font-brush);
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 600;
+      color: #3D4349;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.9rem;
+    }
+
+    .opt1-body {
+      max-width: 470px;
+      font-size: clamp(0.76rem, 1.1vw, 0.88rem);
+      font-weight: 400;
+      line-height: 1.68;
+      color: #484F56;
+      margin-bottom: 1.05rem;
+    }
+
+    .opt1-bow {
+      width: 68px;
+      height: 62px;
+      margin-bottom: 0.65rem;
+      filter: drop-shadow(0 5px 8px rgba(72, 12, 22, 0.22));
+    }
+
+    .opt1-mandate-foot {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6B727A;
+      font-weight: 500;
+    }
+
+    .opt1-mandate-foot b {
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .opt1-recipient {
+      color: var(--crimson);
+    }
+
+    /* Right Botanical Wreath Panel */
+    .wreath-edge {
+      position: absolute;
+      top: -4%;
+      right: -2%;
+      bottom: -4%;
+      width: 46%;
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .wreath-edge svg {
+      height: 108%;
+      width: auto;
+      display: block;
+    }
+
+    /* ============================================================
+       OPTION 2: EXECUTIVE IVORY & CRIMSON CREST (MINISTERIAL)
+       ============================================================ */
+    .card-opt2 {
+      background:
+        radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F8F5EE 65%, #EFE9DC 100%);
+      color: #1C232B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 2.5rem 4rem 2.2rem;
+    }
+
+    /* Double Ceremonial Hairline Border */
+    .card-opt2::before {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border: 1.5px solid rgba(198, 156, 78, 0.55);
+      pointer-events: none;
+    }
+
+    .card-opt2::after {
+      content: '';
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(140, 22, 40, 0.25);
+      pointer-events: none;
+    }
+
+    .opt2-corner-sprig {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .opt2-sprig-tl { top: 0; left: 0; }
+    .opt2-sprig-br { bottom: 0; right: 0; transform: rotate(180deg); }
+
+    .opt2-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .opt2-crest {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+    }
+
+    .opt2-gov {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .opt2-ministry {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #172436;
+    }
+
+    .opt2-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .opt2-merry {
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: #3B4450;
+      margin-left: 0.36em;
+    }
+
+    .opt2-christmas {
+      font-family: var(--font-script);
+      font-size: clamp(3.4rem, 6.2vw, 4.9rem);
+      color: var(--crimson);
+      line-height: 0.92;
+      margin: 0.1rem 0 0.25rem;
+    }
+
+    .opt2-newyear {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+      font-weight: 500;
+      color: #243447;
+      margin-bottom: 0.9rem;
+    }
+
+    .opt2-body {
+      max-width: 620px;
+      font-size: clamp(0.76rem, 1.05vw, 0.86rem);
+      line-height: 1.72;
+      color: #46505A;
+      margin-bottom: 1.15rem;
+    }
+
+    .opt2-pillars {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0.55rem 1.4rem;
+      border-top: 1px solid rgba(198, 156, 78, 0.45);
+      border-bottom: 1px solid rgba(198, 156, 78, 0.45);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #1F3147;
+    }
+
+    .opt2-pillars span.dot {
+      color: var(--crimson);
+    }
+
+    .opt2-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .opt2-signoff {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #2C3743;
+    }
+
+    .opt2-year {
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       OPTION 3: MIDNIGHT PINE & CRIMSON GOLD (DARK EDITORIAL)
+       ============================================================ */
+    .card-opt3 {
+      background:
+        url('assets/wreath-dark.jpg') right center / cover no-repeat,
+        #0B1B24;
+      color: #F4F6F8;
+      display: grid;
+      grid-template-columns: 62% 38%;
+    }
+
+    .card-opt3::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(234, 209, 158, 0.22);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .opt3-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.25rem 2.2rem 2rem 3.2rem;
+    }
+
+    .opt3-ministry-label span {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .opt3-ministry-label strong {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.28;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #F4F6F8;
+      font-weight: 600;
+    }
+
+    .opt3-merry {
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      font-weight: 300;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-left: 0.34em;
+      line-height: 1;
+    }
+
+    .opt3-christmas {
+      font-family: var(--font-script);
+      font-size: clamp(3.6rem, 7vw, 5.4rem);
+      font-weight: 400;
+      color: #F0D9A3;
+      text-shadow: 0 2px 16px rgba(198, 156, 78, 0.28);
+      line-height: 0.88;
+      margin: 0.05rem 0 0.35rem;
+    }
+
+    .opt3-newyear {
+      font-family: var(--font-brush);
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 600;
+      color: #E5EDF4;
+      margin-bottom: 0.9rem;
+    }
+
+    .opt3-body {
+      max-width: 470px;
+      font-size: clamp(0.76rem, 1.1vw, 0.88rem);
+      font-weight: 300;
+      line-height: 1.68;
+      color: #C7D4DF;
+      margin-bottom: 1.05rem;
+    }
+
+    .opt3-mandate-foot {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9FB2C2;
+      font-weight: 500;
+    }
+
+    .opt3-mandate-foot b {
+      color: var(--signal-cyan);
+      font-weight: 600;
+    }
+
+    .opt3-recipient {
+      color: var(--signal-cyan);
+    }
+
+    /* ============================================================
+       OPTION 5: SIGNAL TOWER & CRIMSON CREST (STATIC SHOWCASE)
+       ============================================================ */
+    .card-opt5 {
+      background:
+        radial-gradient(circle at 76% 48%, rgba(181, 31, 56, 0.36) 0%, rgba(92, 13, 27, 0.42) 38%, rgba(7, 20, 38, 0.98) 82%),
+        linear-gradient(140deg, #09172A 0%, #1C0A15 55%, #071426 100%);
+      color: #F4F6F8;
+      display: grid;
+      grid-template-columns: 56% 44%;
+    }
+
+    .card-opt5::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(234, 209, 158, 0.28);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .opt5-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.35rem 1.8rem 2.1rem 3rem;
+    }
+
+    .opt5-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.75rem 2.4rem 1.75rem 0.5rem;
+    }
+
+    .opt5-tower-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    .opt5-tower-caption {
+      margin-top: 0.35rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #EAD19E;
+      opacity: 0.85;
+    }
+
+    /* ============================================================
+       RESPONSIVE ADJUSTMENTS
+       ============================================================ */
+    @media (max-width: 780px) {
+      .static-card {
+        aspect-ratio: auto;
+        min-height: 480px;
+      }
+
+      .card-opt1,
+      .card-opt3 {
+        grid-template-columns: 1fr;
+      }
+
+      .opt1-content,
+      .opt3-content {
+        padding: 2rem 1.5rem;
+      }
+
+      .wreath-edge {
+        width: 34%;
+        opacity: 0.32;
+      }
+
+      .card-opt2 {
+        padding: 2.2rem 1.75rem;
+      }
+
+      .opt2-pillars {
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .opt2-pillars span.dot {
+        display: none;
+      }
+    }
+
+    /* ============================================================
+       OPTION 4: FOLDABLE BOTANICAL EDITORIAL CARD (3D BIFOLD)
+       ============================================================ */
+    .fold-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.75rem 0 1rem;
+    }
+
+    .fold-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .fold-scene {
+      --f-w: min(44vw, 480px);
+      --f-h: 650px;
+      position: relative;
+      width: var(--f-w);
+      height: var(--f-h);
+      perspective: 2200px;
+    }
+
+    .fold-book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.42, 0, 0.58, 1);
+      transform: translateX(0);
+    }
+
+    .fold-book.is-open {
+      transform: translateX(50%);
+    }
+
+    .fold-shadow {
+      position: absolute;
+      inset: 14px -8px -18px -8px;
+      border-radius: 16px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 64%, transparent 80%);
+      filter: blur(20px);
+      transform: translateZ(-2px);
+      transition: all 0.9s cubic-bezier(0.42, 0, 0.58, 1);
+      pointer-events: none;
+    }
+
+    .fold-book.is-open .fold-shadow {
+      left: -102%;
+    }
+
+    /* Inside Right (Stationary Base Page) */
+    .fold-inside-right {
+      position: absolute;
+      inset: 0;
+      border-radius: 3px 12px 12px 3px;
+      background: linear-gradient(155deg, #FAF9F5 0%, #F2F0E8 100%);
+      color: #1F252B;
+      border: 1px solid rgba(198, 156, 78, 0.35);
+      box-shadow: inset 18px 0 30px rgba(30, 26, 18, 0.08);
+      padding: 2rem 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .fold-inside-right::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson-bright));
+    }
+
+    .fold-inside-right::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(198, 156, 78, 0.32);
+      border-radius: 2px 8px 8px 2px;
+      pointer-events: none;
+    }
+
+    /* Hinged Front Cover + Inside Left */
+    .fold-leaf {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.42, 0, 0.58, 1);
+      z-index: 4;
+      cursor: pointer;
+    }
+
+    .fold-book.is-open .fold-leaf {
+      transform: rotateY(-180deg);
+    }
+
+    .fold-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      transition: opacity 0.01s linear 0.44s, visibility 0.01s linear 0.44s;
+    }
+
+    /* Front Cover Face (Alabaster Botanical — Clean Left Zone, Wreath Right Edge) */
+    .fold-front {
+      transform: rotateY(0deg) translateZ(1px);
+      opacity: 1;
+      visibility: visible;
+      border-radius: 3px 12px 12px 3px;
+      background:
+        linear-gradient(90deg, #F2F3F0 0%, #F2F3F0 58%, rgba(242, 243, 240, 0.86) 67%, rgba(242, 243, 240, 0) 80%),
+        url('assets/wreath-light.jpg') right -95px center / auto 100% no-repeat,
+        #F2F3F0;
+      color: #1F252B;
+      border: 1px solid rgba(198, 156, 78, 0.38);
+      box-shadow: inset 12px 0 22px rgba(0, 0, 0, 0.11);
+      padding: 2rem 1.5rem 1.85rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .fold-front::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson-bright));
+      z-index: 3;
+    }
+
+    .fold-front::after {
+      content: '';
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(198, 156, 78, 0.28);
+      border-radius: 2px 8px 8px 2px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .fold-book.is-open .fold-front {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .fold-front-inner {
+      width: 67%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .fold-front-crest {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.14));
+      margin-bottom: 0.35rem;
+    }
+
+    .fold-open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 1.05rem;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #FFF9EE;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(140, 22, 40, 0.28);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .fold-front:hover .fold-open-pill {
+      background: var(--crimson-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Inside Left Face — Page 2 (Luxury Editorial Stationery Redesign) */
+    .fold-inside-left {
+      transform: rotateY(180deg) translateZ(1px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      border-radius: 12px 3px 3px 12px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.9), transparent 55%),
+        linear-gradient(160deg, #FAF8F3 0%, #F1EDE3 100%);
+      color: #1F252B;
+      border: 1px solid rgba(198, 156, 78, 0.38);
+      box-shadow: inset -22px 0 34px rgba(30, 24, 16, 0.08);
+      padding: 2.35rem 2.25rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fold-inside-left::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--gold), var(--crimson));
+      z-index: 3;
+    }
+
+    .fold-inside-left::after {
+      content: '';
+      position: absolute;
+      inset: 13px;
+      border: 1px solid rgba(198, 156, 78, 0.36);
+      border-radius: 8px 2px 2px 8px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .fold-book.is-open .fold-inside-left {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .fold-sprig {
+      position: absolute;
+      width: 145px;
+      height: 145px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.9;
+    }
+    .fold-sprig-tl { top: 0; left: 0; }
+    .fold-sprig-br { bottom: 0; right: 0; transform: rotate(180deg); }
+
+    .fold-p2-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .fold-kicker {
+      font-size: 0.61rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.5rem;
+    }
+
+    .fold-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.32rem;
+      line-height: 1.34;
+      color: #1B2735;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .fold-ornament-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 0.85rem auto 0;
+      width: 160px;
+    }
+
+    .fold-ornament-rule::before,
+    .fold-ornament-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(198, 156, 78, 0.7), transparent);
+    }
+
+    .fold-ornament-rule span {
+      color: var(--crimson);
+      font-size: 0.62rem;
+      line-height: 1;
+    }
+
+    .fold-pillar-list {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      position: relative;
+      z-index: 2;
+      margin: auto 0;
+    }
+
+    .fold-pillar-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 0.88rem 0.25rem;
+      border-bottom: 1px solid rgba(198, 156, 78, 0.28);
+    }
+
+    .fold-pillar-row:first-child {
+      border-top: 1px solid rgba(198, 156, 78, 0.28);
+    }
+
+    .fold-pillar-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(140, 22, 40, 0.08);
+      border: 1px solid rgba(140, 22, 40, 0.28);
+      color: var(--crimson);
+      margin-top: 0.1rem;
+    }
+
+    .fold-pillar-badge.pine {
+      background: rgba(46, 90, 66, 0.09);
+      border-color: rgba(46, 90, 66, 0.3);
+      color: var(--pine-mid);
+    }
+
+    .fold-pillar-badge.gold {
+      background: rgba(198, 156, 78, 0.12);
+      border-color: rgba(198, 156, 78, 0.42);
+      color: #9A7225;
+    }
+
+    .fold-pillar-row strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #18232E;
+      margin-bottom: 0.15rem;
+      letter-spacing: 0.01em;
+    }
+
+    .fold-pillar-row p {
+      font-size: 0.72rem;
+      line-height: 1.52;
+      color: #505862;
+    }
+
+    .fold-left-foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(198, 156, 78, 0.32);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #626B74;
+    }
+
+    /* Page 3 — Inside Right Typography & Signoff */
+    .fold-p3-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 0.35rem 0.5rem;
+    }
+
+    .fold-p3-title-merry {
+      font-size: 0.86rem;
+      font-weight: 400;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: #464E56;
+      margin-left: 0.38em;
+      line-height: 1;
+    }
+
+    .fold-p3-title-xmas {
+      font-family: var(--font-script);
+      font-size: clamp(3rem, 4.8vw, 3.85rem);
+      font-weight: 400;
+      color: var(--crimson);
+      line-height: 0.9;
+      margin: 0.1rem 0 0.25rem;
+    }
+
+    .fold-p3-title-ny {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.28rem;
+      font-weight: 500;
+      color: #243342;
+      margin-bottom: 0.1rem;
+    }
+
+    .fold-p3-text {
+      max-width: 365px;
+      font-size: 0.77rem;
+      line-height: 1.68;
+      color: #48515A;
+      margin-top: 0.75rem;
+    }
+
+    .fold-p3-text strong {
+      color: #1A232C;
+      font-weight: 600;
+    }
+
+    .fold-right-signoff {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      text-align: left;
+      padding-top: 0.95rem;
+      border-top: 1px solid rgba(198, 156, 78, 0.34);
+    }
+
+    .fold-right-signoff img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.12));
+    }
+
+    @media (max-width: 820px) {
+      .fold-scene {
+        --f-w: min(92vw, 430px);
+        height: auto;
+        min-height: 590px;
+      }
+      .fold-book { height: 590px; }
+      .fold-book.is-open { transform: none; height: auto; }
+      .fold-book.is-open .fold-leaf { position: relative; transform: none; height: auto; margin-bottom: 1rem; }
+      .fold-book.is-open .fold-front { display: none; }
+      .fold-book.is-open .fold-inside-left {
+        position: relative;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        transition: none;
+        border-radius: 12px;
+        min-height: 440px;
+      }
+      .fold-book.is-open .fold-inside-right {
+        position: relative;
+        border-radius: 12px;
+        min-height: 460px;
+      }
+    }
+
+    /* ============================================================
+       PRINT / SAVE AS PDF (COMMERCIAL FULL-BLEED LANDSCAPE)
+       ============================================================ */
+    .export-status {
+      width: 100%;
+      max-width: 1040px;
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      background: rgba(198, 156, 78, 0.14);
+      border: 1px solid rgba(198, 156, 78, 0.42);
+      color: #F6E9CE;
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    .export-status.show {
+      display: block;
+    }
+
+    .export-status.error {
+      background: rgba(184, 29, 52, 0.22);
+      border-color: rgba(235, 92, 114, 0.55);
+      color: #FFE1E6;
+    }
+
+    .action-btn.export-primary {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      border-color: rgba(234, 209, 158, 0.5);
+      color: #FFF9EE;
+      font-weight: 600;
+    }
+
+    .action-btn.export-primary:hover {
+      background: linear-gradient(135deg, #CA223B, #9A182C);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Hidden Offscreen Staging Area for Flat 300 DPI Foldable Export */
+    .export-staging {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.2in;
+      }
+
+      body {
+        background: #FFF !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .gallery-header,
+      .action-bar,
+      .slot-caption,
+      .fold-controls-row,
+      .fold-open-pill,
+      .export-status {
+        display: none !important;
+      }
+
+      .cards-stage {
+        max-width: 100%;
+        gap: 0;
+      }
+
+      .card-slot.visible {
+        page-break-after: always;
+      }
+
+      .static-card {
+        box-shadow: none;
+        border-radius: 0;
+        width: 100%;
+        height: 100vh;
+        min-height: 0;
+      }
+
+      /* Option 4 Foldable: Print Inside Left + Inside Right as Full Landscape Spread */
+      .fold-stage {
+        padding: 0 !important;
+      }
+
+      .fold-scene {
+        width: 100% !important;
+        height: 100vh !important;
+        perspective: none !important;
+      }
+
+      .fold-book,
+      .fold-book.is-open {
+        transform: none !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .fold-shadow,
+      .fold-front {
+        display: none !important;
+      }
+
+      .fold-leaf {
+        position: relative !important;
+        transform: none !important;
+      }
+
+      .fold-inside-left,
+      .fold-inside-right {
+        position: relative !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        backface-visibility: visible !important;
+        height: 100% !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Gallery Navigation Header -->
+  <header class="gallery-header">
+    <div class="gallery-title-group">
+      <h1>Static Season's Greeting Card Options</h1>
+      <p>Ministry of Policing and Communications • Republic of Fiji (Christmas 2026 &amp; New Year 2027)</p>
+    </div>
+    <div class="option-tabs" role="tablist" aria-label="Choose card style">
+      <button type="button" class="tab-btn active" data-view="opt1">Option 1: Alabaster Wreath</button>
+      <button type="button" class="tab-btn" data-view="opt2">Option 2: Executive Ivory</button>
+      <button type="button" class="tab-btn" data-view="opt3">Option 3: Midnight Pine</button>
+      <button type="button" class="tab-btn" data-view="opt5">Option 4: Signal Tower</button>
+      <button type="button" class="tab-btn" data-view="opt4">Option 5: Foldable Botanical</button>
+      <button type="button" class="tab-btn" data-view="all">Compare All Static</button>
+    </div>
+  </header>
+
+  <!-- Quick Utility Bar -->
+  <div class="action-bar">
+    <div class="action-group">
+      <input
+        type="text"
+        id="recipient-input"
+        class="recipient-input-inline"
+        placeholder="Optional: Add recipient (e.g. Hon. Partners)"
+        maxlength="70"
+      />
+    </div>
+    <div class="action-group">
+      <button type="button" class="action-btn export-primary" id="btn-export-png">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span id="export-png-label">Export 300 DPI PNG</span>
+      </button>
+      <button type="button" class="action-btn" id="btn-print">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polyline points="6 9 6 2 18 2 18 9" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        Print / Save PDF
+      </button>
+      <a href="index.html" class="action-btn">
+        Open 3D Folding Card →
+      </a>
+    </div>
+  </div>
+
+  <div class="export-status" id="export-status" role="status" aria-live="polite"></div>
+  <div class="export-staging" id="export-staging" aria-hidden="true"></div>
+
+  <!-- Shared SVG Definitions for Botanical Wreath & Velvet Bow -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Realistic Glossy Crimson Bell Gradient -->
+      <radialGradient id="bellRed" cx="35%" cy="30%" r="65%">
+        <stop offset="0%" stop-color="#FF7A8A" />
+        <stop offset="28%" stop-color="#C81830" />
+        <stop offset="72%" stop-color="#8A0E20" />
+        <stop offset="100%" stop-color="#4A0610" />
+      </radialGradient>
+
+      <!-- Plush Velvet Burgundy Ribbon Bow Gradients -->
+      <linearGradient id="bowMain" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9A172B" />
+        <stop offset="48%" stop-color="#6F0C1C" />
+        <stop offset="100%" stop-color="#42050F" />
+      </linearGradient>
+      <linearGradient id="bowHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#570916" />
+        <stop offset="50%" stop-color="#B01E35" />
+        <stop offset="100%" stop-color="#570916" />
+      </linearGradient>
+
+      <!-- Evergreen Pine Branch Sprig Symbol -->
+      <g id="pine-sprig">
+        <path d="M0 0 Q18 -24 44 -48" stroke="#1E3829" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        <g stroke="#29523B" stroke-width="1.4" stroke-linecap="round">
+          <line x1="8" y1="-10" x2="-4" y2="-22" />
+          <line x1="8" y1="-10" x2="22" y2="-8" />
+          <line x1="15" y1="-18" x2="2" y2="-32" />
+          <line x1="15" y1="-18" x2="31" y2="-15" />
+          <line x1="22" y1="-26" x2="10" y2="-40" />
+          <line x1="22" y1="-26" x2="38" y2="-22" />
+          <line x1="30" y1="-34" x2="18" y2="-48" />
+          <line x1="30" y1="-34" x2="46" y2="-31" />
+          <line x1="37" y1="-41" x2="27" y2="-54" />
+          <line x1="37" y1="-41" x2="52" y2="-40" />
+        </g>
+        <g stroke="#457359" stroke-width="1.1" stroke-linecap="round" opacity="0.85">
+          <line x1="12" y1="-14" x2="4" y2="-28" />
+          <line x1="19" y1="-22" x2="13" y2="-37" />
+          <line x1="27" y1="-30" x2="21" y2="-45" />
+          <line x1="34" y1="-38" x2="32" y2="-52" />
+          <line x1="20" y1="-22" x2="34" y2="-17" />
+          <line x1="28" y1="-31" x2="43" y2="-26" />
+        </g>
+      </g>
+
+      <!-- Eucalyptus Leaf Cluster Symbol -->
+      <g id="eucalyptus-stem">
+        <path d="M0 0 Q10 -22 6 -48" stroke="#536B5D" stroke-width="1.4" fill="none" />
+        <ellipse cx="-6" cy="-12" rx="7" ry="5" transform="rotate(-32 -6 -12)" fill="#89A292" stroke="#5D7567" stroke-width="0.6" />
+        <ellipse cx="10" cy="-16" rx="7" ry="5" transform="rotate(28 10 -16)" fill="#789182" stroke="#536B5D" stroke-width="0.6" />
+        <ellipse cx="-4" cy="-28" rx="6.5" ry="4.8" transform="rotate(-24 -4 -28)" fill="#96AE9F" stroke="#5D7567" stroke-width="0.6" />
+        <ellipse cx="12" cy="-32" rx="6.2" ry="4.5" transform="rotate(24 12 -32)" fill="#7F9989" stroke="#536B5D" stroke-width="0.6" />
+        <ellipse cx="5" cy="-46" rx="5.5" ry="4.2" transform="rotate(-6 5 -46)" fill="#9EB5A7" stroke="#5D7567" stroke-width="0.6" />
+      </g>
+
+      <!-- Glossy Crimson Bell Ornament Symbol -->
+      <g id="crimson-bell">
+        <circle cx="0" cy="0" r="14" fill="url(#bellRed)" />
+        <ellipse cx="-4.5" cy="-5" rx="4.2" ry="2.6" transform="rotate(-28 -4.5 -5)" fill="rgba(255,255,255,0.52)" />
+        <path d="M-7 6 Q0 10 7 6" stroke="#3B040C" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.7" />
+        <circle cx="0" cy="8.2" r="2.2" fill="#2E0309" />
+      </g>
+
+      <!-- Velvet Burgundy Ribbon Bow Symbol -->
+      <g id="velvet-bow">
+        <!-- Left & Right Tails -->
+        <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="url(#bowMain)" />
+        <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="url(#bowMain)" />
+        <!-- Left & Right Loops -->
+        <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="url(#bowHighlight)" />
+        <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="url(#bowHighlight)" />
+        <!-- Inner Loop Folds -->
+        <path d="M31 24 C21 16, 14 20, 17 25 C20 28, 26 27, 31 26 Z" fill="#470611" opacity="0.55" />
+        <path d="M39 24 C49 16, 56 20, 53 25 C50 28, 44 27, 39 26 Z" fill="#470611" opacity="0.55" />
+        <!-- Center Knot -->
+        <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="url(#bowMain)" stroke="#B82A41" stroke-width="0.6" />
+      </g>
+
+      <!-- Full Right-Edge Botanical Half-Wreath Artwork -->
+      <g id="full-botanical-wreath">
+        <!-- Soft Shadow Under Wreath -->
+        <ellipse cx="265" cy="285" rx="140" ry="255" fill="rgba(12, 24, 18, 0.14)" filter="blur(14px)" />
+
+        <!-- Natural Jute Twine Hanging Bells -->
+        <path d="M238 215 Q234 315 248 475" stroke="#B79873" stroke-width="2.4" fill="none" opacity="0.88" />
+
+        <!-- Outer Pine Branch Fan (Top to Bottom Curve) -->
+        <use href="#pine-sprig" transform="translate(225, 115) rotate(-52) scale(1.65)" />
+        <use href="#pine-sprig" transform="translate(205, 145) rotate(-75) scale(1.55)" />
+        <use href="#pine-sprig" transform="translate(172, 200) rotate(-98) scale(1.65)" />
+        <use href="#pine-sprig" transform="translate(152, 265) rotate(-115) scale(1.7)" />
+        <use href="#pine-sprig" transform="translate(160, 345) rotate(-132) scale(1.65)" />
+        <use href="#pine-sprig" transform="translate(185, 425) rotate(-148) scale(1.6)" />
+        <use href="#pine-sprig" transform="translate(220, 488) rotate(-165) scale(1.55)" />
+        <use href="#pine-sprig" transform="translate(275, 515) rotate(172) scale(1.5)" />
+
+        <!-- Inner Dense Pine Layer -->
+        <use href="#pine-sprig" transform="translate(260, 95) rotate(-32) scale(1.5)" />
+        <use href="#pine-sprig" transform="translate(215, 185) rotate(-88) scale(1.45)" />
+        <use href="#pine-sprig" transform="translate(188, 285) rotate(-122) scale(1.5)" />
+        <use href="#pine-sprig" transform="translate(200, 388) rotate(-142) scale(1.45)" />
+        <use href="#pine-sprig" transform="translate(250, 462) rotate(-168) scale(1.4)" />
+
+        <!-- Silver-Green Eucalyptus Clusters -->
+        <use href="#eucalyptus-stem" transform="translate(245, 165) rotate(-42) scale(1.45)" />
+        <use href="#eucalyptus-stem" transform="translate(178, 295) rotate(-78) scale(1.4)" />
+        <use href="#eucalyptus-stem" transform="translate(212, 375) rotate(-112) scale(1.35)" />
+        <use href="#eucalyptus-stem" transform="translate(278, 128) rotate(12) scale(1.3)" />
+        <use href="#eucalyptus-stem" transform="translate(255, 470) rotate(148) scale(1.3)" />
+
+        <!-- Warm Russet/Berry Accents -->
+        <g fill="#9A2A2A">
+          <circle cx="204" cy="242" r="3.4" />
+          <circle cx="211" cy="236" r="3" />
+          <circle cx="198" cy="249" r="3.2" />
+          <circle cx="208" cy="252" r="2.8" />
+          <circle cx="222" cy="402" r="3.4" />
+          <circle cx="230" cy="396" r="3" />
+          <circle cx="226" cy="410" r="3.2" />
+        </g>
+
+        <!-- Glossy Crimson Bells on Twine (Signature Reference Detail) -->
+        <use href="#crimson-bell" transform="translate(246, 224) scale(0.95)" />
+        <use href="#crimson-bell" transform="translate(230, 312) scale(1.12)" />
+        <use href="#crimson-bell" transform="translate(248, 348) scale(1.18)" />
+        <use href="#crimson-bell" transform="translate(236, 444) scale(1.18)" />
+        <use href="#crimson-bell" transform="translate(258, 474) scale(1.0)" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ============================================================
+       STATIC CARD OPTIONS STAGE
+       ============================================================ -->
+  <main class="cards-stage">
+
+    <!-- ==========================================================
+         OPTION 1: ALABASTER BOTANICAL WREATH (CLOSEST TO REFERENCE)
+         ========================================================== -->
+    <div class="card-slot visible" id="slot-opt1">
+      <div class="slot-caption">
+        <span><strong>Option 1 — Alabaster Botanical Wreath</strong> (Closest to your attached reference)</span>
+        <span>Landscape 16:11 • Print &amp; Digital Ready</span>
+      </div>
+
+      <article class="static-card card-opt1" aria-label="Option 1: Alabaster Botanical Wreath Greeting Card">
+        <div class="opt1-content">
+          <div class="opt1-ministry-top">
+            <img src="Coat_of_arms_of_Fiji.svg" alt="Coat of Arms of Fiji" class="opt1-crest" />
+            <div class="opt1-ministry-label">
+              <strong>Ministry of Policing<br />&amp; Communications</strong>
+            </div>
+          </div>
+
+          <!-- Communications Signal Tower Christmas Tree (Light Editorial) -->
+          <svg class="sketch-tree" viewBox="0 0 110 125" fill="none" aria-hidden="true">
+            <!-- Broadcast Signal Waves from Apex -->
+            <path d="M39 14 A18 18 0 0 1 71 14" stroke="#2A6D8A" stroke-width="1.25" stroke-linecap="round" opacity="0.7" />
+            <path d="M44 19 A12 12 0 0 1 66 19" stroke="#2A6D8A" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+            <!-- 8-Pointed Policing Star -->
+            <polygon points="55,6 57.2,13.5 65,16 57.2,18.5 55,26 52.8,18.5 45,16 52.8,13.5" fill="#C69C4E" />
+            <circle cx="55" cy="16" r="2.2" fill="#8C1628" />
+            <!-- Lattice Tower Christmas Tree Frame -->
+            <path d="M55 26 L30 98 L55 108 L80 98 Z" fill="rgba(140, 22, 40, 0.05)" stroke="#24303B" stroke-width="1.35" stroke-linejoin="round" />
+            <line x1="55" y1="26" x2="55" y2="108" stroke="#24303B" stroke-width="1.05" opacity="0.55" />
+            <!-- Tower Cross-Bracing Lattice -->
+            <path d="M46 50 L68 72 M64 50 L42 72 M42 72 L75 94 M68 72 L35 94" stroke="#364655" stroke-width="0.95" opacity="0.7" />
+            <!-- Signal Garland Tiers -->
+            <path d="M46 50 Q55 56 64 50" stroke="#C69C4E" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M40 72 Q55 80 70 72" stroke="#2A6D8A" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M33 95 Q55 104 77 95" stroke="#C69C4E" stroke-width="1.4" stroke-linecap="round" />
+            <!-- Crimson Ornaments & Signal Nodes -->
+            <circle cx="55" cy="53" r="3" fill="#B51F38" />
+            <circle cx="40" cy="72" r="2.5" fill="#2A6D8A" />
+            <circle cx="70" cy="72" r="2.5" fill="#C69C4E" />
+            <circle cx="55" cy="76" r="3.2" fill="#B51F38" />
+            <circle cx="33" cy="95" r="2.6" fill="#C69C4E" />
+            <circle cx="77" cy="95" r="2.6" fill="#2A6D8A" />
+            <!-- Shield Base -->
+            <path d="M47 108 L55 104 L63 108 L63 114 C63 118 59.5 121 55 123 C50.5 121 47 118 47 114 Z" fill="#8C1628" stroke="#C69C4E" stroke-width="1" />
+          </svg>
+
+          <p class="recipient-tag opt1-recipient" data-recipient-target></p>
+
+          <p class="opt1-merry">Merry</p>
+          <h2 class="opt1-christmas">Christmas</h2>
+          <p class="opt1-newyear">And Happy New Year 2027</p>
+
+          <p class="opt1-body">
+            May your Christmas be merry, safe, and bright, and may 2027 bring peace, unity,
+            and prosperity to every home and island as we continue safeguarding communities
+            and connecting our nation.
+          </p>
+
+          <svg class="opt1-bow" viewBox="0 0 70 65" aria-hidden="true">
+            <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+            <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+            <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+            <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+            <path d="M31 24 C21 16, 14 20, 17 25 C20 28, 26 27, 31 26 Z" fill="#470611" opacity="0.55" />
+            <path d="M39 24 C49 16, 56 20, 53 25 C50 28, 44 27, 39 26 Z" fill="#470611" opacity="0.55" />
+            <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+          </svg>
+
+          <p class="opt1-mandate-foot">
+            <b>Safer Communities</b> &nbsp;•&nbsp; Connected Nation &nbsp;•&nbsp; <b>Cyber Resilience</b>
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <!-- ==========================================================
+         OPTION 2: EXECUTIVE IVORY & CRIMSON CREST (MINISTERIAL)
+         ========================================================== -->
+    <div class="card-slot" id="slot-opt2">
+      <div class="slot-caption">
+        <span><strong>Option 2 — Executive Ivory &amp; Crimson Crest</strong> (Formal Ministerial Stationery)</span>
+        <span>Landscape 16:11 • Print &amp; Digital Ready</span>
+      </div>
+
+      <article class="static-card card-opt2" aria-label="Option 2: Executive Ivory and Crimson Crest Greeting Card">
+        <!-- Subtle Pine & Crimson Berry Corner Accents (Self-Contained Inline SVG for PNG Export) -->
+        <svg class="opt2-corner-sprig opt2-sprig-tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+          <path d="M22 135 Q48 82 95 36" stroke="#224432" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M32 115 L14 96 M32 115 L54 114 M46 95 L28 74 M46 95 L70 96 M62 74 L46 52 M62 74 L86 76 M78 54 L64 34 M78 54 L102 58" stroke="#2E5A42" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M56 32 Q100 32 142 52" stroke="#224432" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M84 35 L98 20 M84 35 L76 52 M108 40 L122 26 M108 40 L100 58 M128 46 L144 36" stroke="#3F6E54" stroke-width="1.4" stroke-linecap="round" />
+          <ellipse cx="42" cy="84" rx="9" ry="5.5" transform="rotate(-35 42 84)" fill="#89A292" />
+          <ellipse cx="64" cy="64" rx="8.5" ry="5" transform="rotate(-15 64 64)" fill="#789182" />
+          <ellipse cx="88" cy="46" rx="8" ry="4.8" transform="rotate(15 88 46)" fill="#96AE9F" />
+          <circle cx="52" cy="54" r="9.5" fill="#A5172E" />
+          <ellipse cx="49" cy="51" rx="3" ry="1.8" transform="rotate(-30 49 51)" fill="rgba(255,255,255,0.55)" />
+          <circle cx="75" cy="39" r="7" fill="#8C1628" />
+          <ellipse cx="73" cy="37" rx="2.2" ry="1.3" transform="rotate(-30 73 37)" fill="rgba(255,255,255,0.5)" />
+          <circle cx="38" cy="68" r="5" fill="#C69C4E" />
+        </svg>
+        <svg class="opt2-corner-sprig opt2-sprig-br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+          <path d="M22 135 Q48 82 95 36" stroke="#224432" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M32 115 L14 96 M32 115 L54 114 M46 95 L28 74 M46 95 L70 96 M62 74 L46 52 M62 74 L86 76 M78 54 L64 34 M78 54 L102 58" stroke="#2E5A42" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M56 32 Q100 32 142 52" stroke="#224432" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M84 35 L98 20 M84 35 L76 52 M108 40 L122 26 M108 40 L100 58 M128 46 L144 36" stroke="#3F6E54" stroke-width="1.4" stroke-linecap="round" />
+          <ellipse cx="42" cy="84" rx="9" ry="5.5" transform="rotate(-35 42 84)" fill="#89A292" />
+          <ellipse cx="64" cy="64" rx="8.5" ry="5" transform="rotate(-15 64 64)" fill="#789182" />
+          <ellipse cx="88" cy="46" rx="8" ry="4.8" transform="rotate(15 88 46)" fill="#96AE9F" />
+          <circle cx="52" cy="54" r="9.5" fill="#A5172E" />
+          <ellipse cx="49" cy="51" rx="3" ry="1.8" transform="rotate(-30 49 51)" fill="rgba(255,255,255,0.55)" />
+          <circle cx="75" cy="39" r="7" fill="#8C1628" />
+          <ellipse cx="73" cy="37" rx="2.2" ry="1.3" transform="rotate(-30 73 37)" fill="rgba(255,255,255,0.5)" />
+          <circle cx="38" cy="68" r="5" fill="#C69C4E" />
+        </svg>
+
+        <header class="opt2-top">
+          <img src="Coat_of_arms_of_Fiji.svg" alt="Coat of Arms of Fiji" class="opt2-crest" />
+          <span class="opt2-ministry">Ministry of Policing and Communications</span>
+        </header>
+
+        <div class="opt2-center">
+          <p class="recipient-tag opt1-recipient" data-recipient-target></p>
+          <p class="opt2-merry">Merry</p>
+          <h2 class="opt2-christmas">Christmas</h2>
+          <p class="opt2-newyear">&amp; a Safe, Connected New Year 2027</p>
+
+          <p class="opt2-body">
+            With heartfelt gratitude to our communities, officers, telecommunications partners, and public servants.
+            May the spirit of Christmas bring lasting peace to every household and inspire a secure, inclusive,
+            and resilient digital future for all Fijians in 2027.
+          </p>
+
+          <div class="opt2-pillars">
+            <span>Safer Communities</span>
+            <span class="dot">✦</span>
+            <span>Connected Nation</span>
+            <span class="dot">✦</span>
+            <span>Cyber Resilience</span>
+          </div>
+        </div>
+
+        <footer class="opt2-bottom">
+          <svg width="52" height="46" viewBox="0 0 70 65" aria-hidden="true">
+            <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+            <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+            <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+            <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+            <path d="M31 24 C21 16, 14 20, 17 25 C20 28, 26 27, 31 26 Z" fill="#470611" opacity="0.55" />
+            <path d="M39 24 C49 16, 56 20, 53 25 C50 28, 44 27, 39 26 Z" fill="#470611" opacity="0.55" />
+            <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+          </svg>
+          <span class="opt2-signoff">The Honourable Minister, Permanent Secretary, Management &amp; Staff</span>
+          <span class="opt2-year">SEASON'S GREETINGS • 2026 — 2027</span>
+        </footer>
+      </article>
+    </div>
+
+    <!-- ==========================================================
+         OPTION 3: MIDNIGHT PINE & CRIMSON GOLD (DARK EDITORIAL)
+         ========================================================== -->
+    <div class="card-slot" id="slot-opt3">
+      <div class="slot-caption">
+        <span><strong>Option 3 — Midnight Pine &amp; Crimson Gold</strong> (Dark Festive Editorial)</span>
+        <span>Landscape 16:11 • Print &amp; Digital Ready</span>
+      </div>
+
+      <article class="static-card card-opt3" aria-label="Option 3: Midnight Pine and Crimson Gold Greeting Card">
+        <div class="opt3-content">
+          <div class="opt1-ministry-top">
+            <img src="Coat_of_arms_of_Fiji.svg" alt="Coat of Arms of Fiji" class="opt1-crest" />
+            <div class="opt3-ministry-label">
+              <strong>Ministry of Policing<br />&amp; Communications</strong>
+            </div>
+          </div>
+
+          <!-- Communications Signal Tower Christmas Tree (Gold & Cyan Midnight) -->
+          <svg class="sketch-tree" viewBox="0 0 110 125" fill="none" aria-hidden="true">
+            <path d="M39 14 A18 18 0 0 1 71 14" stroke="#5BC8E8" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+            <path d="M44 19 A12 12 0 0 1 66 19" stroke="#5BC8E8" stroke-width="1.2" stroke-linecap="round" opacity="0.9" />
+            <polygon points="55,6 57.2,13.5 65,16 57.2,18.5 55,26 52.8,18.5 45,16 52.8,13.5" fill="#F0D9A3" />
+            <circle cx="55" cy="16" r="2.2" fill="#B51F38" />
+            <path d="M55 26 L30 98 L55 108 L80 98 Z" fill="rgba(181, 31, 56, 0.14)" stroke="#EAD19E" stroke-width="1.3" stroke-linejoin="round" />
+            <line x1="55" y1="26" x2="55" y2="108" stroke="#EAD19E" stroke-width="1" opacity="0.55" />
+            <path d="M46 50 L68 72 M64 50 L42 72 M42 72 L75 94 M68 72 L35 94" stroke="rgba(234, 209, 158, 0.5)" stroke-width="0.95" />
+            <path d="M46 50 Q55 56 64 50" stroke="#F0D9A3" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M40 72 Q55 80 70 72" stroke="#5BC8E8" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M33 95 Q55 104 77 95" stroke="#F0D9A3" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="55" cy="53" r="3" fill="#D92642" stroke="#F0D9A3" stroke-width="0.7" />
+            <circle cx="40" cy="72" r="2.6" fill="#5BC8E8" />
+            <circle cx="70" cy="72" r="2.6" fill="#F0D9A3" />
+            <circle cx="55" cy="76" r="3.2" fill="#D92642" stroke="#F0D9A3" stroke-width="0.7" />
+            <circle cx="33" cy="95" r="2.7" fill="#F0D9A3" />
+            <circle cx="77" cy="95" r="2.7" fill="#5BC8E8" />
+            <path d="M47 108 L55 104 L63 108 L63 114 C63 118 59.5 121 55 123 C50.5 121 47 118 47 114 Z" fill="#8C1628" stroke="#EAD19E" stroke-width="1" />
+          </svg>
+
+          <p class="recipient-tag opt3-recipient" data-recipient-target></p>
+
+          <p class="opt3-merry">Merry</p>
+          <h2 class="opt3-christmas">Christmas</h2>
+          <p class="opt3-newyear">And Happy New Year 2027</p>
+
+          <p class="opt3-body">
+            Wishing our communities, officers, and partners across Fiji a peaceful Christmas
+            and a bright, secure 2027—united by trusted policing, inclusive island connectivity,
+            and national cyber resilience.
+          </p>
+
+          <svg class="opt1-bow" viewBox="0 0 70 65" aria-hidden="true">
+            <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+            <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+            <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+            <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+            <path d="M31 24 C21 16, 14 20, 17 25 C20 28, 26 27, 31 26 Z" fill="#470611" opacity="0.55" />
+            <path d="M39 24 C49 16, 56 20, 53 25 C50 28, 44 27, 39 26 Z" fill="#470611" opacity="0.55" />
+            <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+          </svg>
+
+          <p class="opt3-mandate-foot">
+            Safer Communities &nbsp;•&nbsp; <b>Connected Nation</b> &nbsp;•&nbsp; Cyber Resilience
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <!-- ==========================================================
+         OPTION 4: FOLDABLE BOTANICAL EDITORIAL CARD (3D BIFOLD)
+         ========================================================== -->
+    <div class="card-slot" id="slot-opt4">
+      <div class="slot-caption">
+        <span><strong>Option 5 — Foldable Alabaster Botanical Card</strong> (Click cover or button to fold open/closed)</span>
+        <span>Interactive 3D Bifold • Light Botanical Style</span>
+      </div>
+
+      <div class="fold-stage">
+        <div class="fold-controls-row">
+          <button type="button" class="action-btn" id="btn-fold-toggle">
+            <span id="fold-toggle-text">Open Foldable Card</span>
+          </button>
+        </div>
+
+        <div class="fold-scene">
+          <div class="fold-book" id="botanical-book">
+            <div class="fold-shadow" aria-hidden="true"></div>
+
+            <!-- PAGE 3: INSIDE RIGHT PAGE (STATIONARY EDITORIAL GREETING) -->
+            <section class="fold-inside-right" aria-label="Inside Right Greeting Message">
+              <!-- Subtle Bottom-Right Pine & Crimson Berry Corner Sprig -->
+              <svg class="fold-sprig fold-sprig-br" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <path d="M22 135 Q48 82 95 36" stroke="#224432" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M32 115 L14 96 M32 115 L54 114 M46 95 L28 74 M46 95 L70 96 M62 74 L46 52 M62 74 L86 76 M78 54 L64 34 M78 54 L102 58" stroke="#2E5A42" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M56 32 Q100 32 142 52" stroke="#224432" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M84 35 L98 20 M84 35 L76 52 M108 40 L122 26 M108 40 L100 58" stroke="#3F6E54" stroke-width="1.4" stroke-linecap="round" />
+                <ellipse cx="42" cy="84" rx="9" ry="5.5" transform="rotate(-35 42 84)" fill="#89A292" />
+                <ellipse cx="64" cy="64" rx="8.5" ry="5" transform="rotate(-15 64 64)" fill="#789182" />
+                <circle cx="52" cy="54" r="9" fill="#A5172E" />
+                <ellipse cx="49" cy="51" rx="2.8" ry="1.6" transform="rotate(-30 49 51)" fill="rgba(255,255,255,0.55)" />
+                <circle cx="74" cy="39" r="6.5" fill="#8C1628" />
+                <circle cx="38" cy="68" r="4.5" fill="#C69C4E" />
+              </svg>
+
+              <div class="fold-p3-body">
+                <p class="fold-kicker" style="margin-bottom:0.55rem;">Season's Greetings &nbsp;•&nbsp; 2026 — 2027</p>
+                <p class="recipient-tag opt1-recipient" data-recipient-target></p>
+
+                <p class="fold-p3-title-merry">Merry</p>
+                <h2 class="fold-p3-title-xmas">Christmas</h2>
+                <p class="fold-p3-title-ny">&amp; a Safe, Connected New Year 2027</p>
+
+                <div class="fold-ornament-rule" aria-hidden="true"><span>✦</span></div>
+
+                <p class="fold-p3-text">
+                  As we celebrate the warmth of Christmas and welcome <strong>2027</strong>, the
+                  <strong>Ministry of Policing and Communications</strong> extends heartfelt gratitude
+                  to our communities, officers, telecommunications partners, and public servants across Fiji.
+                </p>
+                <p class="fold-p3-text" style="margin-top:0.65rem;">
+                  May this season bring lasting peace to every household and renewed unity as we continue
+                  safeguarding public trust and connecting every island through a secure, inclusive digital future.
+                </p>
+
+                <svg width="48" height="44" viewBox="0 0 70 65" aria-hidden="true" style="margin:0.85rem auto 0;display:block;">
+                  <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+                  <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+                  <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+                  <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+                  <path d="M31 24 C21 16, 14 20, 17 25 C20 28, 26 27, 31 26 Z" fill="#470611" opacity="0.55" />
+                  <path d="M39 24 C49 16, 56 20, 53 25 C50 28, 44 27, 39 26 Z" fill="#470611" opacity="0.55" />
+                  <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+                </svg>
+              </div>
+
+              <footer class="fold-right-signoff">
+                <div>
+                  <span style="display:block;font-family:var(--font-serif);font-style:italic;font-size:1.02rem;color:var(--crimson);">With warmest festive wishes,</span>
+                  <strong style="display:block;font-size:0.71rem;color:#1A232C;margin-top:0.14rem;line-height:1.35;">The Honourable Minister, Permanent Secretary, Management &amp; Staff</strong>
+                  <span style="display:block;font-size:0.64rem;color:#5D6670;margin-top:0.08rem;">Ministry of Policing &amp; Communications • Republic of Fiji</span>
+                </div>
+                <img src="Coat_of_arms_of_Fiji.svg" alt="Coat of Arms of Fiji" />
+              </footer>
+            </section>
+
+            <!-- HINGED LEAF: FRONT COVER + INSIDE LEFT -->
+            <div class="fold-leaf" id="botanical-leaf" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle foldable botanical greeting card">
+              <!-- FRONT COVER -->
+              <section class="fold-face fold-front" aria-label="Foldable Card Front Cover">
+                <div class="fold-front-inner">
+                  <div>
+                    <img src="Coat_of_arms_of_Fiji.svg" alt="Coat of Arms of Fiji" class="fold-front-crest" />
+                    <strong style="display:block;font-size:0.92rem;line-height:1.28;letter-spacing:0.07em;text-transform:uppercase;color:#1C232B;margin-top:0.2rem;">Ministry of Policing<br />&amp; Communications</strong>
+                  </div>
+
+                  <div>
+                    <svg viewBox="0 0 110 125" fill="none" aria-hidden="true" style="width:62px;height:74px;margin:0 auto 0.2rem;display:block;">
+                      <path d="M39 14 A18 18 0 0 1 71 14" stroke="#2A6D8A" stroke-width="1.25" stroke-linecap="round" opacity="0.7" />
+                      <path d="M44 19 A12 12 0 0 1 66 19" stroke="#2A6D8A" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+                      <polygon points="55,6 57.2,13.5 65,16 57.2,18.5 55,26 52.8,18.5 45,16 52.8,13.5" fill="#C69C4E" />
+                      <circle cx="55" cy="16" r="2.2" fill="#8C1628" />
+                      <path d="M55 26 L30 98 L55 108 L80 98 Z" fill="rgba(140, 22, 40, 0.05)" stroke="#24303B" stroke-width="1.35" stroke-linejoin="round" />
+                      <line x1="55" y1="26" x2="55" y2="108" stroke="#24303B" stroke-width="1.05" opacity="0.55" />
+                      <path d="M46 50 L68 72 M64 50 L42 72 M42 72 L75 94 M68 72 L35 94" stroke="#364655" stroke-width="0.95" opacity="0.7" />
+                      <path d="M46 50 Q55 56 64 50" stroke="#C69C4E" stroke-width="1.4" stroke-linecap="round" />
+                      <path d="M40 72 Q55 80 70 72" stroke="#2A6D8A" stroke-width="1.4" stroke-linecap="round" />
+                      <path d="M33 95 Q55 104 77 95" stroke="#C69C4E" stroke-width="1.4" stroke-linecap="round" />
+                      <circle cx="55" cy="53" r="3" fill="#B51F38" />
+                      <circle cx="40" cy="72" r="2.5" fill="#2A6D8A" />
+                      <circle cx="70" cy="72" r="2.5" fill="#C69C4E" />
+                      <circle cx="55" cy="76" r="3.2" fill="#B51F38" />
+                      <path d="M47 108 L55 104 L63 108 L63 114 C63 118 59.5 121 55 123 C50.5 121 47 118 47 114 Z" fill="#8C1628" stroke="#C69C4E" stroke-width="1" />
+                    </svg>
+                    <p class="opt1-merry" style="font-size:1.1rem;">Merry</p>
+                    <h2 class="opt1-christmas" style="font-size:clamp(3rem,5vw,4.1rem);">Christmas</h2>
+                    <p class="opt1-newyear" style="font-size:1.3rem;margin-bottom:0.4rem;">And Happy New Year 2027</p>
+                  </div>
+
+                  <div>
+                    <svg width="56" height="50" viewBox="0 0 70 65" aria-hidden="true" style="display:block;margin:0 auto 0.65rem;">
+                      <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+                      <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+                      <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+                      <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+                      <path d="M31 24 C21 16, 14 20, 17 25 C20 28, 26 27, 31 26 Z" fill="#470611" opacity="0.55" />
+                      <path d="M39 24 C49 16, 56 20, 53 25 C50 28, 44 27, 39 26 Z" fill="#470611" opacity="0.55" />
+                      <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+                    </svg>
+                    <span class="fold-open-pill" aria-hidden="true">Open Card →</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- PAGE 2: INSIDE LEFT PAGE (LUXURY MANDATE STATIONERY) -->
+              <section class="fold-face fold-inside-left" aria-label="Inside Left Ministry Mandate">
+                <!-- Subtle Top-Left Pine & Crimson Berry Corner Sprig -->
+                <svg class="fold-sprig fold-sprig-tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                  <path d="M22 135 Q48 82 95 36" stroke="#224432" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M32 115 L14 96 M32 115 L54 114 M46 95 L28 74 M46 95 L70 96 M62 74 L46 52 M62 74 L86 76 M78 54 L64 34 M78 54 L102 58" stroke="#2E5A42" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M56 32 Q100 32 142 52" stroke="#224432" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M84 35 L98 20 M84 35 L76 52 M108 40 L122 26 M108 40 L100 58" stroke="#3F6E54" stroke-width="1.4" stroke-linecap="round" />
+                  <ellipse cx="42" cy="84" rx="9" ry="5.5" transform="rotate(-35 42 84)" fill="#89A292" />
+                  <ellipse cx="64" cy="64" rx="8.5" ry="5" transform="rotate(-15 64 64)" fill="#789182" />
+                  <circle cx="52" cy="54" r="9" fill="#A5172E" />
+                  <ellipse cx="49" cy="51" rx="2.8" ry="1.6" transform="rotate(-30 49 51)" fill="rgba(255,255,255,0.55)" />
+                  <circle cx="74" cy="39" r="6.5" fill="#8C1628" />
+                  <circle cx="38" cy="68" r="4.5" fill="#C69C4E" />
+                </svg>
+
+                <div class="fold-p2-header">
+                  <!-- Miniature Signal Tower Emblem -->
+                  <svg viewBox="0 0 110 125" fill="none" aria-hidden="true" style="width:42px;height:50px;margin:0 auto 0.35rem;display:block;">
+                    <path d="M39 14 A18 18 0 0 1 71 14" stroke="#2A6D8A" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+                    <polygon points="55,6 57.2,13.5 65,16 57.2,18.5 55,26 52.8,18.5 45,16 52.8,13.5" fill="#C69C4E" />
+                    <path d="M55 26 L30 98 L55 108 L80 98 Z" fill="rgba(140, 22, 40, 0.05)" stroke="#24303B" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M46 50 L68 72 M64 50 L42 72 M42 72 L75 94 M68 72 L35 94" stroke="#364655" stroke-width="1.1" opacity="0.7" />
+                    <circle cx="55" cy="53" r="3.4" fill="#B51F38" />
+                    <circle cx="55" cy="76" r="3.6" fill="#B51F38" />
+                    <path d="M47 108 L55 104 L63 108 L63 114 C63 118 59.5 121 55 123 C50.5 121 47 118 47 114 Z" fill="#8C1628" stroke="#C69C4E" stroke-width="1" />
+                  </svg>
+                  <p class="fold-kicker">Our Mandate &amp; Vision</p>
+                  <p class="fold-quote">“Safeguarding communities and uniting every island through a secure digital future.”</p>
+                  <div class="fold-ornament-rule" aria-hidden="true"><span>✦</span></div>
+                </div>
+
+                <div class="fold-pillar-list">
+                  <div class="fold-pillar-row">
+                    <span class="fold-pillar-badge" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M12 3L5 6v6c0 4.5 3 8.4 7 9.8 4-1.4 7-5.3 7-9.8V6l-7-3z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>Safer Communities &amp; Policing</strong>
+                      <p>Strengthening modern, accountable, community-focused policing built on public trust and national stability.</p>
+                    </div>
+                  </div>
+
+                  <div class="fold-pillar-row">
+                    <span class="fold-pillar-badge pine" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                        <circle cx="12" cy="19.5" r="1.2" fill="currentColor" />
+                        <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>Connected Nation &amp; Digital Inclusion</strong>
+                      <p>Bridging urban, rural, and maritime islands with universal broadband and reliable telecommunications.</p>
+                    </div>
+                  </div>
+
+                  <div class="fold-pillar-row">
+                    <span class="fold-pillar-badge gold" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="4" y="11" width="16" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong>Cybersecurity &amp; National Resilience</strong>
+                      <p>Protecting critical digital infrastructure and empowering a resilient digital economy for all Fijians.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="fold-left-foot">
+                  <span>Safe • Connected • Resilient</span>
+                  <span style="color:var(--crimson);font-weight:600;">← Fold Closed</span>
+                </footer>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================
+         OPTION 5: SIGNAL TOWER & CRIMSON CREST (STATIC SHOWCASE)
+         ========================================================== -->
+    <div class="card-slot" id="slot-opt5">
+      <div class="slot-caption">
+        <span><strong>Option 4 — Signal Tower &amp; Crimson Crest</strong> (Full Communications Tower Christmas Tree — Static Print Edition)</span>
+        <span>Landscape 3:2 • 300 DPI Print &amp; Digital Ready</span>
+      </div>
+
+      <article class="static-card card-opt5" aria-label="Option 4: Signal Tower and Crimson Crest Static Greeting Card">
+        <div class="opt5-left">
+          <div class="opt1-ministry-top">
+            <img src="Coat_of_arms_of_Fiji.svg" alt="Coat of Arms of Fiji" class="opt1-crest" />
+            <div class="opt3-ministry-label">
+              <strong>Ministry of Policing<br />&amp; Communications</strong>
+            </div>
+          </div>
+
+          <p class="recipient-tag opt3-recipient" data-recipient-target></p>
+
+          <p class="opt3-merry">Merry</p>
+          <h2 class="opt3-christmas">Christmas</h2>
+          <p class="opt3-newyear">And Happy New Year 2027</p>
+
+          <p class="opt3-body">
+            Wishing our communities, dedicated officers, telecommunications partners, and public servants
+            a peaceful Christmas and a safe, connected 2027—united by public trust, inclusive island
+            connectivity, and national cyber resilience.
+          </p>
+
+          <svg class="opt1-bow" viewBox="0 0 70 65" aria-hidden="true">
+            <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+            <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+            <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+            <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+            <path d="M31 24 C21 16, 14 20, 17 25 C20 28, 26 27, 31 26 Z" fill="#470611" opacity="0.55" />
+            <path d="M39 24 C49 16, 56 20, 53 25 C50 28, 44 27, 39 26 Z" fill="#470611" opacity="0.55" />
+            <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+          </svg>
+
+          <p class="opt3-mandate-foot">
+            Safer Communities &nbsp;•&nbsp; <b>Connected Nation</b> &nbsp;•&nbsp; Cyber Resilience
+          </p>
+        </div>
+
+        <div class="opt5-right" aria-hidden="true">
+          <svg class="opt5-tower-svg" viewBox="0 0 360 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="opt5Gold" x1="180" y1="30" x2="180" y2="350" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF3D6" />
+                <stop offset="50%" stop-color="#D8B46E" />
+                <stop offset="100%" stop-color="#9A7638" />
+              </linearGradient>
+              <linearGradient id="opt5Crimson" x1="180" y1="78" x2="180" y2="328" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#B51F38" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#071426" stop-opacity="0.55" />
+              </linearGradient>
+              <linearGradient id="opt5Cyan" x1="80" y1="100" x2="280" y2="330" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#5BC8E8" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#2A7EA6" stop-opacity="0.25" />
+              </linearGradient>
+              <radialGradient id="opt5StarAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF1CE" stop-opacity="0.55" />
+                <stop offset="55%" stop-color="#D8B46E" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#D8B46E" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Radar / Compass Rings -->
+            <circle cx="180" cy="212" r="142" stroke="rgba(243,223,178,0.16)" stroke-width="1" stroke-dasharray="3 6" />
+            <circle cx="180" cy="212" r="112" stroke="rgba(181,31,56,0.24)" stroke-width="1" />
+
+            <!-- Orbital Telecommunications Arcs -->
+            <ellipse cx="180" cy="215" rx="146" ry="44" transform="rotate(-18 180 215)" stroke="url(#opt5Cyan)" stroke-width="1.4" stroke-opacity="0.78" />
+            <ellipse cx="180" cy="222" rx="134" ry="38" transform="rotate(14 180 222)" stroke="rgba(243,223,178,0.42)" stroke-width="1" stroke-dasharray="4 6" />
+
+            <!-- Apex Star Glow -->
+            <circle cx="180" cy="56" r="46" fill="url(#opt5StarAura)" />
+
+            <!-- Faceted Communications Tower Christmas Tree -->
+            <path d="M180 78 L112 292 L180 326 L248 292 Z" fill="url(#opt5Crimson)" stroke="url(#opt5Gold)" stroke-width="1.3" stroke-opacity="0.75" />
+            <line x1="180" y1="78" x2="180" y2="338" stroke="url(#opt5Gold)" stroke-width="1.1" stroke-opacity="0.55" />
+
+            <!-- Tiered Signal Garlands -->
+            <path d="M155 142 Q180 156 205 142" stroke="#F3DFB2" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M138 192 Q180 212 222 192" stroke="#5BC8E8" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M120 246 Q180 272 240 246" stroke="#F3DFB2" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M102 296 Q180 326 258 296" stroke="#5BC8E8" stroke-width="1.6" stroke-linecap="round" />
+
+            <!-- Lattice Cross-Mesh Links -->
+            <g stroke="rgba(243, 223, 178, 0.38)" stroke-width="0.95">
+              <line x1="180" y1="88" x2="155" y2="142" />
+              <line x1="180" y1="88" x2="205" y2="142" />
+              <line x1="155" y1="142" x2="222" y2="192" />
+              <line x1="205" y1="142" x2="138" y2="192" />
+              <line x1="138" y1="192" x2="240" y2="246" />
+              <line x1="222" y1="192" x2="120" y2="246" />
+              <line x1="120" y1="246" x2="258" y2="296" />
+              <line x1="240" y1="246" x2="102" y2="296" />
+            </g>
+
+            <!-- Festive Crimson Ornaments & Signal Nodes -->
+            <circle cx="155" cy="142" r="4" fill="#F3DFB2" />
+            <circle cx="205" cy="142" r="4" fill="#5BC8E8" />
+            <circle cx="180" cy="150" r="4.8" fill="#D92642" stroke="#F3DFB2" stroke-width="1" />
+
+            <circle cx="138" cy="192" r="4.2" fill="#5BC8E8" />
+            <circle cx="222" cy="192" r="4.2" fill="#F3DFB2" />
+            <circle cx="180" cy="202" r="5.2" fill="#D92642" stroke="#F3DFB2" stroke-width="1" />
+
+            <circle cx="120" cy="246" r="4.4" fill="#F3DFB2" />
+            <circle cx="240" cy="246" r="4.4" fill="#5BC8E8" />
+            <circle cx="158" cy="257" r="4.5" fill="#D92642" stroke="#F3DFB2" stroke-width="1" />
+            <circle cx="202" cy="257" r="4.5" fill="#D92642" stroke="#F3DFB2" stroke-width="1" />
+
+            <circle cx="102" cy="296" r="4.6" fill="#5BC8E8" />
+            <circle cx="258" cy="296" r="4.6" fill="#F3DFB2" />
+            <circle cx="180" cy="311" r="5.2" fill="#D92642" stroke="#F3DFB2" stroke-width="1.1" />
+
+            <!-- Satellite Nodes -->
+            <circle cx="305" cy="174" r="3.8" fill="#5BC8E8" />
+            <circle cx="305" cy="174" r="8" stroke="rgba(91,200,232,0.5)" stroke-width="1" />
+            <circle cx="56" cy="256" r="3.4" fill="#F3DFB2" />
+
+            <!-- Protective Shield Base -->
+            <path d="M164 334 L180 326 L196 334 L196 347 C196 356 189 363 180 367 C171 363 164 356 164 347 Z" fill="#5C0D1B" stroke="url(#opt5Gold)" stroke-width="1.5" />
+            <path d="M174 347 L178.5 351.5 L187 342.5" stroke="#F3DFB2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- 8-Pointed Policing Star -->
+            <polygon points="180,30 185,49 204,56 185,63 180,82 175,63 156,56 175,49" fill="url(#opt5Gold)" />
+            <polygon points="180,39 183,52 196,56 183,60 180,73 177,60 164,56 177,52" fill="#FFF9EC" />
+            <circle cx="180" cy="56" r="3.4" fill="#8B1528" stroke="#FFF3D6" stroke-width="1.2" />
+          </svg>
+          <span class="opt5-tower-caption">Safe • Connected • Resilient</span>
+        </div>
+      </article>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const slots = {
+        opt1: document.getElementById('slot-opt1'),
+        opt2: document.getElementById('slot-opt2'),
+        opt3: document.getElementById('slot-opt3'),
+        opt4: document.getElementById('slot-opt4'),
+        opt5: document.getElementById('slot-opt5')
+      };
+
+      function showView(view) {
+        tabs.forEach((btn) => btn.classList.toggle('active', btn.dataset.view === view));
+        Object.entries(slots).forEach(([key, el]) => {
+          if (view === 'all') {
+            el.classList.toggle('visible', key !== 'opt4');
+          } else {
+            el.classList.toggle('visible', view === key);
+          }
+        });
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => showView(btn.dataset.view));
+      });
+
+      // Foldable Botanical Card Interaction (Option 4)
+      const botanicalBook = document.getElementById('botanical-book');
+      const botanicalLeaf = document.getElementById('botanical-leaf');
+      const foldToggleBtn = document.getElementById('btn-fold-toggle');
+      const foldToggleText = document.getElementById('fold-toggle-text');
+      let foldOpen = false;
+
+      function setFoldOpen(next) {
+        foldOpen = next;
+        botanicalBook.classList.toggle('is-open', foldOpen);
+        botanicalLeaf.setAttribute('aria-expanded', String(foldOpen));
+        foldToggleText.textContent = foldOpen ? 'Close Foldable Card' : 'Open Foldable Card';
+      }
+
+      botanicalLeaf.addEventListener('click', () => setFoldOpen(!foldOpen));
+      botanicalLeaf.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setFoldOpen(!foldOpen);
+        }
+      });
+      foldToggleBtn.addEventListener('click', () => setFoldOpen(!foldOpen));
+
+      // Recipient Personalization Across All Cards
+      const recipientInput = document.getElementById('recipient-input');
+      const recipientTargets = document.querySelectorAll('[data-recipient-target]');
+
+      function updateRecipient(val) {
+        const clean = val.trim();
+        recipientTargets.forEach((el) => {
+          if (clean) {
+            el.textContent = `To: ${clean}`;
+            el.classList.add('has-value');
+          } else {
+            el.textContent = '';
+            el.classList.remove('has-value');
+          }
+        });
+      }
+
+      recipientInput.addEventListener('input', (e) => updateRecipient(e.target.value));
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('to')) {
+        recipientInput.value = params.get('to');
+        updateRecipient(params.get('to'));
+      }
+
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      /* ============================================================
+         HIGH-RESOLUTION 300 DPI PNG EXPORT (COMMERCIAL PRINT READY)
+         ============================================================ */
+      const exportBtn = document.getElementById('btn-export-png');
+      const exportLabel = document.getElementById('export-png-label');
+      const exportStatus = document.getElementById('export-status');
+      const exportStaging = document.getElementById('export-staging');
+
+      let currentView = 'opt1';
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentView = btn.dataset.view;
+          exportStatus.classList.remove('show', 'error');
+        });
+      });
+
+      function showStatus(msg, isError = false) {
+        exportStatus.textContent = msg;
+        exportStatus.classList.toggle('error', isError);
+        exportStatus.classList.add('show');
+      }
+
+      async function captureToPng(element, filename, scale = 3.5) {
+        await document.fonts.ready;
+        const canvas = await window.html2canvas(element, {
+          scale,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: null,
+          logging: false
+        });
+        const dataUrl = canvas.toDataURL('image/png', 1.0);
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        return { width: canvas.width, height: canvas.height };
+      }
+
+      async function exportFoldableHighRes() {
+        exportStaging.innerHTML = '';
+
+        // 1. Flat Front Cover (480 x 650 @ 3.5x = 1680 x 2275 px)
+        const frontClone = document.querySelector('#slot-opt4 .fold-front').cloneNode(true);
+        frontClone.style.cssText = 'position:relative;width:480px;height:650px;transform:none;opacity:1;visibility:visible;border-radius:0;box-shadow:none;';
+        const openPill = frontClone.querySelector('.fold-open-pill');
+        if (openPill) openPill.remove();
+        exportStaging.appendChild(frontClone);
+        const frontRes = await captureToPng(frontClone, 'MPC-Christmas-2027-Foldable-Front-300DPI.png', 3.5);
+
+        // 2. Flat Inside Spread (Left + Right side-by-side @ 3.5x = 3360 x 2275 px)
+        exportStaging.innerHTML = '';
+        const spread = document.createElement('div');
+        spread.style.cssText = 'display:grid;grid-template-columns:480px 480px;width:960px;height:650px;background:#F8F6F0;';
+
+        const leftClone = document.querySelector('#slot-opt4 .fold-inside-left').cloneNode(true);
+        leftClone.style.cssText = 'position:relative;width:480px;height:650px;transform:none;opacity:1;visibility:visible;border-radius:0;box-shadow:none;';
+        const closeHint = leftClone.querySelector('.fold-left-foot span:last-child');
+        if (closeHint) closeHint.textContent = '2026 — 2027';
+
+        const rightClone = document.querySelector('#slot-opt4 .fold-inside-right').cloneNode(true);
+        rightClone.style.cssText = 'position:relative;width:480px;height:650px;transform:none;opacity:1;visibility:visible;border-radius:0;box-shadow:none;';
+
+        spread.appendChild(leftClone);
+        spread.appendChild(rightClone);
+        exportStaging.appendChild(spread);
+
+        const insideRes = await captureToPng(spread, 'MPC-Christmas-2027-Foldable-Inside-Spread-300DPI.png', 3.5);
+        exportStaging.innerHTML = '';
+        return { frontRes, insideRes };
+      }
+
+      exportBtn.addEventListener('click', async () => {
+        if (typeof window.html2canvas !== 'function') {
+          showStatus('PNG export library is still loading or offline. Use "Print / Save PDF" for full vector print-ready output.', true);
+          return;
+        }
+
+        exportBtn.disabled = true;
+        exportLabel.textContent = 'Rendering 300 DPI...';
+        exportStatus.classList.remove('show', 'error');
+
+        try {
+          if (currentView === 'opt4') {
+            const { frontRes, insideRes } = await exportFoldableHighRes();
+            showStatus(`Exported 2 print-ready 300 DPI PNGs: Front Cover (${frontRes.width}×${frontRes.height}px) and Inside Spread (${insideRes.width}×${insideRes.height}px).`);
+          } else if (currentView === 'all') {
+            const results = [];
+            for (const key of ['opt1', 'opt2', 'opt3', 'opt5']) {
+              const cardEl = document.querySelector(`#slot-${key} .static-card`);
+              const dim = await captureToPng(cardEl, `MPC-Christmas-2027-${key.toUpperCase()}-300DPI.png`, 3.5);
+              results.push(`${key.toUpperCase()} (${dim.width}×${dim.height}px)`);
+            }
+            showStatus(`Exported all 4 static cards at 300 DPI PNG: ${results.join(', ')}.`);
+          } else {
+            const cardEl = document.querySelector(`#slot-${currentView} .static-card`);
+            const dim = await captureToPng(cardEl, `MPC-Christmas-2027-${currentView.toUpperCase()}-300DPI.png`, 3.5);
+            showStatus(`Exported high-resolution 300 DPI PNG (${dim.width}×${dim.height}px) — ready for commercial printing.`);
+          }
+        } catch (err) {
+          exportStaging.innerHTML = '';
+          const isFileProtocol = window.location.protocol === 'file:';
+          if (isFileProtocol) {
+            showStatus(
+              'Browser security blocks PNG export when opened directly as a local file (file://). To export 300 DPI PNGs, double-click "launch-print-studio.bat" in your xMasCards folder — or click "Print / Save PDF" right now for full vector print quality.',
+              true
+            );
+          } else {
+            showStatus(`PNG export error: ${err.message}. You can also use "Print / Save PDF" for print-ready vector output.`, true);
+          }
+        } finally {
+          exportBtn.disabled = false;
+          exportLabel.textContent = 'Export 300 DPI PNG';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

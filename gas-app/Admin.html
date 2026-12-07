@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #081322;
+      --panel: #0E1F38;
+      --crimson: #C4162C;
+      --crimson-dark: #8B1528;
+      --gold: #D8B46E;
+      --gold-light: #F3DFB2;
+      --cyan: #5BC8E8;
+      --text: #F4F7FA;
+      --muted: #9CB0C6;
+      --font: 'Vodafone', 'Vodafone Rg', 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font);
+      background: linear-gradient(155deg, #060C18 0%, #0A182B 55%, #070C14 100%);
+      color: var(--text);
+      padding: 2rem 1.25rem 3.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(216, 180, 110, 0.25);
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .header p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .quota-badge {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(91, 200, 232, 0.12);
+      border: 1px solid rgba(91, 200, 232, 0.35);
+      color: var(--cyan);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(216, 180, 110, 0.24);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 0.35rem;
+    }
+
+    .card .desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #DCE5F0;
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid rgba(156, 176, 198, 0.25);
+      background: #071324;
+      color: #FFF;
+      font-family: var(--font);
+      font-size: 0.84rem;
+      margin-bottom: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.78rem;
+      color: #CFDCE9;
+      cursor: pointer;
+    }
+
+    .link-preview-box {
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      background: #06101E;
+      border: 1px solid rgba(91, 200, 232, 0.28);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      word-break: break-all;
+      margin-bottom: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 180, 110, 0.35);
+      background: rgba(216, 180, 110, 0.14);
+      color: var(--gold-light);
+      font-family: var(--font);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover { background: rgba(216, 180, 110, 0.24); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      border-color: rgba(243, 223, 178, 0.55);
+      color: #FFF;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #D91B33, #9B182D); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+
+    .status-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+    .status-box.show { display: block; }
+    .status-box.ok { background: rgba(34, 150, 96, 0.18); border: 1px solid rgba(64, 196, 130, 0.45); color: #C9F7DE; }
+    .status-box.err { background: rgba(196, 22, 44, 0.22); border: 1px solid rgba(240, 95, 115, 0.5); color: #FFE0E5; }
+
+    .batch-results {
+      margin-top: 0.9rem;
+      max-height: 180px;
+      overflow-y: auto;
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .result-row {
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      background: #06101E;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>3D Greeting Card Partner Dispatch</h1>
+        <p>Ministry of Policing &amp; Communications • Generate personalized links &amp; email 3D cards to partners</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+        <a href="<?= gasUrl ?>?page=static" target="_blank" class="btn">Static Cards Studio →</a>
+        <a href="<?= appUrl ?>" target="_blank" class="btn">3D Cards View →</a>
+        <span class="quota-badge" id="quota-badge">
+          Daily Email Quota: <?= remainingQuota >= 0 ? remainingQuota : 'Active' ?>
+        </span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- SINGLE PARTNER LINK & EMAIL DISPATCH -->
+      <section class="card">
+        <h2>1. Single Partner Card &amp; Link</h2>
+        <p class="desc">Generate a personalized 3D card URL to copy into WhatsApp/Teams/Outlook, or email it directly from Google Apps Script.</p>
+
+        <label for="p-name">Partner Name / Organization</label>
+        <input id="p-name" type="text" placeholder="e.g., Hon. Commissioner / Vodafone Fiji" />
+
+        <label for="p-email">Partner Email Address (for direct send)</label>
+        <input id="p-email" type="email" placeholder="partner@organization.com" />
+
+        <label for="p-theme">3D Card Design Theme</label>
+        <select id="p-theme">
+          <option value="crimson-tower">3D Option 1: Crimson &amp; Midnight Signal Tower</option>
+          <option value="alabaster-botanical">3D Option 2: Alabaster Botanical Wreath</option>
+          <option value="midnight-pine">3D Option 3: Midnight Pine &amp; Velvet Red</option>
+          <option value="royal-crimson">3D Option 4: Royal Crimson Velvet &amp; Ivory</option>
+        </select>
+
+        <label for="p-note">Optional Personal Message</label>
+        <textarea id="p-note" placeholder="Optional custom holiday note for this partner..."></textarea>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="p-lock" checked />
+          Lock selected theme (hide theme switcher for partner)
+        </label>
+
+        <label>Live Personalized 3D Card Link</label>
+        <div class="link-preview-box" id="live-link"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-send-single">Send 3D Card Email</button>
+          <button type="button" class="btn" id="btn-copy-link">Copy Link</button>
+          <a href="#" target="_blank" class="btn" id="btn-preview-link">Preview Card ↗</a>
+        </div>
+
+        <div class="status-box" id="single-status"></div>
+      </section>
+
+      <!-- BULK PARTNER EMAIL DISPATCH -->
+      <section class="card">
+        <h2>2. Batch Send to Multiple Partners</h2>
+        <p class="desc">Paste one partner per line in <strong>Name, email@domain.com</strong> format. Each partner receives their own personalized 3D card link.</p>
+
+        <label for="batch-list">Partner List (Name, Email per line)</label>
+        <textarea id="batch-list" style="min-height:175px;" placeholder="Vodafone Fiji Executive Team, partner1@example.com&#10;Pacific Islands Forum Secretariat, partner2@example.com&#10;Fiji Police Force Command, partner3@example.com"></textarea>
+
+        <label for="batch-theme">3D Card Theme for Batch</label>
+        <select id="batch-theme">
+          <option value="crimson-tower">3D Option 1: Crimson &amp; Midnight Signal Tower</option>
+          <option value="alabaster-botanical">3D Option 2: Alabaster Botanical Wreath</option>
+          <option value="midnight-pine">3D Option 3: Midnight Pine &amp; Velvet Red</option>
+          <option value="royal-crimson">3D Option 4: Royal Crimson Velvet &amp; Ivory</option>
+        </select>
+
+        <label for="batch-note">Optional Shared Message</label>
+        <input id="batch-note" type="text" placeholder="Optional note included in all batch cards..." />
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-send-batch">Send All Partner Cards</button>
+        </div>
+
+        <div class="status-box" id="batch-status"></div>
+        <div class="batch-results" id="batch-results"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const APP_URL = "<?= appUrl ?>";
+
+      const pName = document.getElementById('p-name');
+      const pEmail = document.getElementById('p-email');
+      const pTheme = document.getElementById('p-theme');
+      const pNote = document.getElementById('p-note');
+      const pLock = document.getElementById('p-lock');
+      const liveLink = document.getElementById('live-link');
+      const previewBtn = document.getElementById('btn-preview-link');
+      const singleStatus = document.getElementById('single-status');
+      const quotaBadge = document.getElementById('quota-badge');
+
+      function buildUrl() {
+        const q = [];
+        if (pName.value.trim()) q.push('to=' + encodeURIComponent(pName.value.trim()));
+        q.push('theme=' + encodeURIComponent(pTheme.value));
+        if (pNote.value.trim()) q.push('note=' + encodeURIComponent(pNote.value.trim()));
+        if (pLock.checked) q.push('lock=1');
+        const url = (APP_URL || window.location.origin + window.location.pathname) + '?' + q.join('&');
+        liveLink.textContent = url;
+        previewBtn.href = url;
+        return url;
+      }
+
+      [pName, pTheme, pNote, pLock].forEach((el) => el.addEventListener('input', buildUrl));
+      pLock.addEventListener('change', buildUrl);
+      buildUrl();
+
+      function showStatus(el, msg, isOk) {
+        el.textContent = msg;
+        el.className = 'status-box show ' + (isOk ? 'ok' : 'err');
+      }
+
+      document.getElementById('btn-copy-link').addEventListener('click', async () => {
+        const url = buildUrl();
+        try {
+          await navigator.clipboard.writeText(url);
+          showStatus(singleStatus, 'Personalized 3D card link copied to clipboard!', true);
+        } catch (e) {
+          showStatus(singleStatus, 'Select and copy the link shown above.', true);
+        }
+      });
+
+      const sendSingleBtn = document.getElementById('btn-send-single');
+      sendSingleBtn.addEventListener('click', () => {
+        const email = pEmail.value.trim();
+        if (!email) {
+          showStatus(singleStatus, 'Please enter a partner email address first.', false);
+          return;
+        }
+        sendSingleBtn.disabled = true;
+        sendSingleBtn.textContent = 'Sending...';
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            sendSingleBtn.disabled = false;
+            sendSingleBtn.textContent = 'Send 3D Card Email';
+            if (res.remainingQuota >= 0) quotaBadge.textContent = 'Daily Email Quota: ' + res.remainingQuota;
+            showStatus(singleStatus, `Sent 3D greeting card email to ${res.name} (${res.email})!`, true);
+          })
+          .withFailureHandler((err) => {
+            sendSingleBtn.disabled = false;
+            sendSingleBtn.textContent = 'Send 3D Card Email';
+            showStatus(singleStatus, err.message || 'Failed to send email.', false);
+          })
+          .sendCardEmail({
+            name: pName.value.trim(),
+            email: email,
+            theme: pTheme.value,
+            note: pNote.value.trim(),
+            lockTheme: pLock.checked
+          });
+      });
+
+      // Batch Send
+      const batchBtn = document.getElementById('btn-send-batch');
+      const batchStatus = document.getElementById('batch-status');
+      const batchResults = document.getElementById('batch-results');
+
+      batchBtn.addEventListener('click', () => {
+        const lines = document.getElementById('batch-list').value
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+
+        const recipients = lines.map((line) => {
+          const parts = line.split(',');
+          if (parts.length >= 2) {
+            return { name: parts[0].trim(), email: parts.slice(1).join(',').trim() };
+          }
+          return { name: '', email: line.trim() };
+        });
+
+        if (recipients.length === 0) {
+          showStatus(batchStatus, 'Paste at least one "Partner Name, email@domain.com" line.', false);
+          return;
+        }
+
+        batchBtn.disabled = true;
+        batchBtn.textContent = `Sending ${recipients.length} cards...`;
+        batchResults.innerHTML = '';
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            batchBtn.disabled = false;
+            batchBtn.textContent = 'Send All Partner Cards';
+            if (res.remainingQuota >= 0) quotaBadge.textContent = 'Daily Email Quota: ' + res.remainingQuota;
+
+            const sentCount = res.results.filter((r) => r.ok).length;
+            showStatus(batchStatus, `Completed batch dispatch: ${sentCount} of ${res.results.length} partner cards sent.`, sentCount > 0);
+
+            res.results.forEach((r) => {
+              const row = document.createElement('div');
+              row.className = 'result-row';
+              row.innerHTML = `<span>${r.name || r.email}</span><span style="color:${r.ok ? '#6AE0A8' : '#FF8A9A'}">${r.ok ? '✓ Sent' : '✕ ' + r.error}</span>`;
+              batchResults.appendChild(row);
+            });
+          })
+          .withFailureHandler((err) => {
+            batchBtn.disabled = false;
+            batchBtn.textContent = 'Send All Partner Cards';
+            showStatus(batchStatus, err.message || 'Batch send failed.', false);
+          })
+          .sendBatchEmails(
+            recipients,
+            document.getElementById('batch-theme').value,
+            document.getElementById('batch-note').value.trim(),
+            true
+          );
+      });
+    })();
+  </script>
+</body>
+</html>

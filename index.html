@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D Folding Card Options | Ministry of Policing and Communications — 2026–2027</title>
-  <meta name="description" content="Interactive 3D Folding Christmas and New Year Season's Greeting Cards for the Ministry of Policing and Communications." />
+  <meta name="description"
+    content="Interactive 3D Folding Christmas and New Year Season's Greeting Cards for the Ministry of Policing and Communications." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap"
+    rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 
   <style>
@@ -22,6 +26,7 @@
       font-style: normal;
       font-display: swap;
     }
+
     @font-face {
       font-family: 'Vodafone';
       src: local('Vodafone'), local('Vodafone Rg'), local('Vodafone Regular'), url('fonts/VodafoneRg.ttf') format('truetype');
@@ -29,6 +34,7 @@
       font-style: normal;
       font-display: swap;
     }
+
     @font-face {
       font-family: 'Vodafone';
       src: local('Vodafone Rg Bold'), local('Vodafone Bold'), local('Vodafone ExB'), url('fonts/VodafoneRgBd.ttf') format('truetype');
@@ -61,13 +67,16 @@
       --fold-half: 0.44s;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       min-height: 100%;
       background-color: #070B14;
       color: var(--pearl-white);
@@ -202,7 +211,11 @@
       line-height: 1.5;
       text-align: center;
     }
-    .export-banner.show { display: block; }
+
+    .export-banner.show {
+      display: block;
+    }
+
     .export-banner.error {
       background: rgba(196, 22, 44, 0.24);
       border-color: rgba(240, 100, 120, 0.55);
@@ -362,6 +375,7 @@
       border: 1px solid rgba(216, 180, 110, 0.42);
       color: var(--pearl-white);
     }
+
     .card-book[data-theme="crimson-tower"] .inside-left {
       background:
         radial-gradient(circle at 22% 18%, rgba(139, 21, 40, 0.34), transparent 54%),
@@ -369,6 +383,7 @@
       border: 1px solid rgba(216, 180, 110, 0.28);
       color: var(--pearl-white);
     }
+
     .card-book[data-theme="crimson-tower"] .inside-right {
       background:
         radial-gradient(circle at 88% 12%, rgba(181, 31, 56, 0.16), transparent 46%),
@@ -387,12 +402,14 @@
       color: #1D2329;
       box-shadow: inset 12px 0 22px rgba(0, 0, 0, 0.1);
     }
+
     .card-book[data-theme="alabaster-botanical"] .inside-left {
       background: linear-gradient(160deg, #F8F6F0 0%, #EFECE3 100%);
       border: 1px solid rgba(198, 156, 78, 0.38);
       color: #1D2329;
       box-shadow: inset -18px 0 30px rgba(30, 26, 18, 0.08);
     }
+
     .card-book[data-theme="alabaster-botanical"] .inside-right {
       background: linear-gradient(155deg, #FAF9F5 0%, #F1EFE8 100%);
       border: 1px solid rgba(198, 156, 78, 0.38);
@@ -409,6 +426,7 @@
       border: 1px solid rgba(216, 180, 110, 0.38);
       color: var(--pearl-white);
     }
+
     .card-book[data-theme="midnight-pine"] .inside-left {
       background:
         radial-gradient(circle at 20% 20%, rgba(30, 74, 54, 0.34), transparent 55%),
@@ -416,6 +434,7 @@
       border: 1px solid rgba(216, 180, 110, 0.3);
       color: var(--pearl-white);
     }
+
     .card-book[data-theme="midnight-pine"] .inside-right {
       background:
         radial-gradient(circle at 86% 14%, rgba(196, 22, 44, 0.18), transparent 48%),
@@ -432,12 +451,14 @@
       border: 1px solid rgba(243, 223, 178, 0.5);
       color: #FFFDF8;
     }
+
     .card-book[data-theme="royal-crimson"] .inside-left {
       background: linear-gradient(160deg, #FBF8F3 0%, #F2ECE2 100%);
       border: 1px solid rgba(196, 22, 44, 0.28);
       color: #1D2329;
       box-shadow: inset -18px 0 30px rgba(70, 12, 22, 0.08);
     }
+
     .card-book[data-theme="royal-crimson"] .inside-right {
       background: linear-gradient(155deg, #FFFFFF 0%, #F7F3EC 100%);
       border: 1px solid rgba(196, 22, 44, 0.28);
@@ -511,6 +532,7 @@
       background: rgba(255, 255, 255, 0.75);
       border-color: rgba(198, 156, 78, 0.45);
     }
+
     .card-book[data-theme="alabaster-botanical"] .cover-year-pill {
       background: rgba(196, 22, 44, 0.1);
       border-color: rgba(196, 22, 44, 0.35);
@@ -522,6 +544,7 @@
     .card-book[data-theme="midnight-pine"] .front-cover {
       align-items: flex-start;
     }
+
     .card-book[data-theme="alabaster-botanical"] .cover-header,
     .card-book[data-theme="midnight-pine"] .cover-header,
     .card-book[data-theme="alabaster-botanical"] .cover-artwork,
@@ -530,10 +553,12 @@
     .card-book[data-theme="midnight-pine"] .cover-footer {
       width: 67%;
     }
+
     .card-book[data-theme="alabaster-botanical"] .cover-year-pill,
     .card-book[data-theme="midnight-pine"] .cover-year-pill {
       display: none;
     }
+
     .card-book[data-theme="alabaster-botanical"] .constellation-svg,
     .card-book[data-theme="midnight-pine"] .constellation-svg {
       max-width: 195px;
@@ -561,6 +586,7 @@
       stroke-dasharray: 6 14;
       animation: flowPulse 4.5s linear infinite;
     }
+
     .star-pulse {
       transform-origin: 180px 56px;
       animation: starBreath 4s ease-in-out infinite;
@@ -681,8 +707,13 @@
       border-left: 3px solid var(--crimson-bright);
     }
 
-    .mandate-item.cyan-accent { border-left-color: var(--signal-cyan); }
-    .mandate-item.gold-accent { border-left-color: var(--gold-primary); }
+    .mandate-item.cyan-accent {
+      border-left-color: var(--signal-cyan);
+    }
+
+    .mandate-item.gold-accent {
+      border-left-color: var(--gold-primary);
+    }
 
     .pillar-icon {
       width: 30px;
@@ -692,9 +723,21 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .pillar-icon.crimson { background: rgba(196, 22, 44, 0.22); color: #F58F9E; }
-    .pillar-icon.cyan    { background: rgba(91, 200, 232, 0.16); color: var(--signal-cyan); }
-    .pillar-icon.gold    { background: rgba(216, 180, 110, 0.18); color: var(--gold-light); }
+
+    .pillar-icon.crimson {
+      background: rgba(196, 22, 44, 0.22);
+      color: #F58F9E;
+    }
+
+    .pillar-icon.cyan {
+      background: rgba(91, 200, 232, 0.16);
+      color: var(--signal-cyan);
+    }
+
+    .pillar-icon.gold {
+      background: rgba(216, 180, 110, 0.18);
+      color: var(--gold-light);
+    }
 
     .pillar-title {
       font-size: 0.82rem;
@@ -754,7 +797,10 @@
       font-weight: 700;
       color: var(--signal-cyan);
     }
-    .recipient-line.visible { display: block; }
+
+    .recipient-line.visible {
+      display: block;
+    }
 
     .greeting-heading {
       margin-bottom: 0.95rem;
@@ -883,11 +929,13 @@
       background: rgba(196, 22, 44, 0.12);
       color: var(--crimson-royal);
     }
+
     .card-book[data-theme="alabaster-botanical"] .pillar-icon.cyan,
     .card-book[data-theme="royal-crimson"] .pillar-icon.cyan {
       background: rgba(28, 114, 150, 0.12);
       color: #1C7296;
     }
+
     .card-book[data-theme="alabaster-botanical"] .pillar-icon.gold,
     .card-book[data-theme="royal-crimson"] .pillar-icon.gold {
       background: rgba(182, 138, 52, 0.14);
@@ -988,7 +1036,10 @@
       background: rgba(4, 9, 18, 0.78);
       backdrop-filter: blur(8px);
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal-dialog {
       width: 100%;
@@ -1032,12 +1083,25 @@
     }
 
     @keyframes flowPulse {
-      from { stroke-dashoffset: 40; }
-      to { stroke-dashoffset: 0; }
+      from {
+        stroke-dashoffset: 40;
+      }
+
+      to {
+        stroke-dashoffset: 0;
+      }
     }
+
     @keyframes starBreath {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.06);
+      }
     }
 
     body.motion-paused *,
@@ -1051,43 +1115,118 @@
         --page-w: min(92vw, 440px);
         --page-h: 630px;
       }
-      .card-scene { height: auto; min-height: var(--page-h); }
-      .card-book { height: var(--page-h); }
-      .card-book.is-open { transform: none; height: auto; }
-      .card-book.is-open .cover-leaf { position: relative; transform: none; height: auto; margin-bottom: 1rem; }
-      .card-book.is-open .front-cover { display: none; }
-      .card-book.is-open .inside-left {
-        position: relative; transform: none; opacity: 1; visibility: visible; transition: none;
-        border-radius: 14px; min-height: 460px;
+
+      .card-scene {
+        height: auto;
+        min-height: var(--page-h);
       }
+
+      .card-book {
+        height: var(--page-h);
+      }
+
+      .card-book.is-open {
+        transform: none;
+        height: auto;
+      }
+
+      .card-book.is-open .cover-leaf {
+        position: relative;
+        transform: none;
+        height: auto;
+        margin-bottom: 1rem;
+      }
+
+      .card-book.is-open .front-cover {
+        display: none;
+      }
+
+      .card-book.is-open .inside-left {
+        position: relative;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        transition: none;
+        border-radius: 14px;
+        min-height: 460px;
+      }
+
       .card-book.is-open .inside-right {
-        position: relative; border-radius: 14px; min-height: 480px;
+        position: relative;
+        border-radius: 14px;
+        min-height: 480px;
       }
     }
 
     @media print {
-      @page { size: landscape; margin: 0.25in; }
-      html, body {
+      @page {
+        size: landscape;
+        margin: 0.25in;
+      }
+
+      html,
+      body {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .stage { padding: 0; min-height: auto; background: transparent !important; }
-      #ambient-canvas, .studio-header, .stage-hint, .export-banner, .toolbar, .modal-backdrop, .open-cta, .close-hint {
+
+      .stage {
+        padding: 0;
+        min-height: auto;
+        background: transparent !important;
+      }
+
+      #ambient-canvas,
+      .studio-header,
+      .stage-hint,
+      .export-banner,
+      .toolbar,
+      .modal-backdrop,
+      .open-cta,
+      .close-hint {
         display: none !important;
       }
-      .card-scene { width: 100%; height: 100vh; perspective: none; }
-      .card-book, .card-book.is-open {
-        transform: none !important; display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; height: 100%;
+
+      .card-scene {
+        width: 100%;
+        height: 100vh;
+        perspective: none;
       }
-      .card-shadow, .front-cover { display: none !important; }
-      .cover-leaf { position: relative !important; transform: none !important; }
-      .inside-left, .inside-right {
-        position: relative !important; transform: none !important; opacity: 1 !important; visibility: visible !important;
-        backface-visibility: visible !important; height: 100%; border-radius: 0 !important; box-shadow: none !important;
+
+      .card-book,
+      .card-book.is-open {
+        transform: none !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        height: 100%;
+      }
+
+      .card-shadow,
+      .front-cover {
+        display: none !important;
+      }
+
+      .cover-leaf {
+        position: relative !important;
+        transform: none !important;
+      }
+
+      .inside-left,
+      .inside-right {
+        position: relative !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        backface-visibility: visible !important;
+        height: 100%;
+        border-radius: 0 !important;
+        box-shadow: none !important;
       }
     }
   </style>
 </head>
+
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
@@ -1162,7 +1301,8 @@
         </section>
 
         <!-- HINGED LEAF: FRONT COVER + INSIDE LEFT -->
-        <div class="cover-leaf" id="cover-leaf" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle 3D folding greeting card">
+        <div class="cover-leaf" id="cover-leaf" role="button" tabindex="0" aria-expanded="false"
+          aria-label="Toggle 3D folding greeting card">
           <!-- FRONT COVER -->
           <section class="leaf-face front-cover" aria-label="Greeting Card Front Cover">
             <header class="cover-header">
@@ -1179,7 +1319,8 @@
 
             <!-- Signature Communications Signal Tower Christmas Tree -->
             <div class="cover-artwork">
-              <svg class="constellation-svg" viewBox="0 0 360 390" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Communications Signal Tower Christmas Tree">
+              <svg class="constellation-svg" viewBox="0 0 360 390" fill="none" xmlns="http://www.w3.org/2000/svg"
+                role="img" aria-label="Communications Signal Tower Christmas Tree">
                 <defs>
                   <linearGradient id="goldGrad" x1="180" y1="32" x2="180" y2="350" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#FFF3D6" />
@@ -1196,14 +1337,20 @@
                   </linearGradient>
                 </defs>
 
-                <circle cx="180" cy="212" r="140" stroke="rgba(216,180,110,0.2)" stroke-width="1" stroke-dasharray="3 6" />
-                <ellipse cx="180" cy="215" rx="146" ry="44" transform="rotate(-18 180 215)" stroke="url(#cyanGrad)" stroke-width="1.35" stroke-opacity="0.78" />
-                <ellipse cx="180" cy="215" rx="146" ry="44" transform="rotate(-18 180 215)" stroke="#5BC8E8" stroke-width="1.4" class="signal-flow" stroke-opacity="0.8" />
-                <ellipse cx="180" cy="222" rx="134" ry="38" transform="rotate(14 180 222)" stroke="rgba(216,180,110,0.42)" stroke-width="1" stroke-dasharray="4 6" />
+                <circle cx="180" cy="212" r="140" stroke="rgba(216,180,110,0.2)" stroke-width="1"
+                  stroke-dasharray="3 6" />
+                <ellipse cx="180" cy="215" rx="146" ry="44" transform="rotate(-18 180 215)" stroke="url(#cyanGrad)"
+                  stroke-width="1.35" stroke-opacity="0.78" />
+                <ellipse cx="180" cy="215" rx="146" ry="44" transform="rotate(-18 180 215)" stroke="#5BC8E8"
+                  stroke-width="1.4" class="signal-flow" stroke-opacity="0.8" />
+                <ellipse cx="180" cy="222" rx="134" ry="38" transform="rotate(14 180 222)"
+                  stroke="rgba(216,180,110,0.42)" stroke-width="1" stroke-dasharray="4 6" />
 
                 <!-- Faceted Tower Christmas Tree -->
-                <path d="M180 78 L112 292 L180 326 L248 292 Z" fill="url(#crimsonGrad)" stroke="url(#goldGrad)" stroke-width="1.4" />
-                <line x1="180" y1="78" x2="180" y2="338" stroke="url(#goldGrad)" stroke-width="1.1" stroke-opacity="0.6" />
+                <path d="M180 78 L112 292 L180 326 L248 292 Z" fill="url(#crimsonGrad)" stroke="url(#goldGrad)"
+                  stroke-width="1.4" />
+                <line x1="180" y1="78" x2="180" y2="338" stroke="url(#goldGrad)" stroke-width="1.1"
+                  stroke-opacity="0.6" />
 
                 <!-- Signal Garlands -->
                 <path d="M155 142 Q180 156 205 142" stroke="#D8B46E" stroke-width="1.7" stroke-linecap="round" />
@@ -1239,8 +1386,10 @@
                 <circle cx="180" cy="311" r="5.4" fill="#D92642" stroke="#F3DFB2" stroke-width="1.1" />
 
                 <!-- Shield Base -->
-                <path d="M164 334 L180 326 L196 334 L196 347 C196 356 189 363 180 367 C171 363 164 356 164 347 Z" fill="#8B1528" stroke="url(#goldGrad)" stroke-width="1.5" />
-                <path d="M174 347 L178.5 351.5 L187 342.5" stroke="#F3DFB2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M164 334 L180 326 L196 334 L196 347 C196 356 189 363 180 367 C171 363 164 356 164 347 Z"
+                  fill="#8B1528" stroke="url(#goldGrad)" stroke-width="1.5" />
+                <path d="M174 347 L178.5 351.5 L187 342.5" stroke="#F3DFB2" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round" />
 
                 <!-- Crowned 8-Pointed Policing Star -->
                 <g class="star-pulse">
@@ -1264,7 +1413,8 @@
             <div style="position:relative;z-index:2;">
               <span class="inside-kicker">Our Mandate &amp; Commitment</span>
               <p class="mandate-quote">
-                “Building a <span>safer</span>, <span>connected</span>, and <span>resilient</span> nation for every community.”
+                “Building a <span>safer</span>, <span>connected</span>, and <span>resilient</span> nation for every
+                community.”
               </p>
 
               <div class="mandate-list" role="list">
@@ -1276,7 +1426,8 @@
                   </span>
                   <div>
                     <div class="pillar-title">Safer Communities &amp; Policing</div>
-                    <p class="pillar-desc">Advancing modern, accountable, community-focused policing built on public trust and stability.</p>
+                    <p class="pillar-desc">Advancing modern, accountable, community-focused policing built on public
+                      trust and stability.</p>
                   </div>
                 </div>
 
@@ -1291,7 +1442,8 @@
                   </span>
                   <div>
                     <div class="pillar-title">Connected Nation &amp; Digital Inclusion</div>
-                    <p class="pillar-desc">Bridging urban, rural, and maritime islands with reliable telecommunications and universal broadband.</p>
+                    <p class="pillar-desc">Bridging urban, rural, and maritime islands with reliable telecommunications
+                      and universal broadband.</p>
                   </div>
                 </div>
 
@@ -1304,7 +1456,8 @@
                   </span>
                   <div>
                     <div class="pillar-title">Cybersecurity &amp; National Resilience</div>
-                    <p class="pillar-desc">Safeguarding critical digital infrastructure and empowering a secure digital economy for all citizens.</p>
+                    <p class="pillar-desc">Safeguarding critical digital infrastructure and empowering a secure digital
+                      economy for all citizens.</p>
                   </div>
                 </div>
               </div>
@@ -1347,7 +1500,8 @@
       <h2 class="modal-title" id="modal-title">Personalize Greeting</h2>
       <p class="modal-subtitle">Add a recipient name or organization to display inside the 3D greeting card.</p>
       <form id="personalize-form">
-        <input class="field-input" id="recipient-input" type="text" maxlength="80" placeholder="e.g., Hon. Partners &amp; Colleagues" autocomplete="off" />
+        <input class="field-input" id="recipient-input" type="text" maxlength="80"
+          placeholder="e.g., Hon. Partners &amp; Colleagues" autocomplete="off" />
         <div class="modal-actions">
           <button type="button" class="tool-btn" id="btn-clear-recipient">Clear</button>
           <button type="button" class="tool-btn" id="btn-cancel-modal">Cancel</button>
@@ -1609,4 +1763,5 @@
     })();
   </script>
 </body>
+
 </html>

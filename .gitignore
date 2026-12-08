@@ -2,3 +2,8 @@
 Thumbs.db
 desktop.ini
 *.log
+.clasp.json
+gas-app/.clasp.json
+gas-app/.clasp-deployment-id
+.clasprc.json
+

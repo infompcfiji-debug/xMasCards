@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 
   <style>
     :root {
@@ -1145,8 +1146,9 @@
     </div>
 
     <div class="controls-group">
-      <button type="button" class="pill-btn crimson-btn" id="btn-export-png">Export A4 300 DPI PNGs</button>
-      <button type="button" class="pill-btn gold-btn" id="btn-print">Print / Save A4 PDF</button>
+      <button type="button" class="pill-btn crimson-btn" id="btn-export-pdf">Download 300 DPI A4 PDF</button>
+      <button type="button" class="pill-btn gold-btn" id="btn-export-png">Export 300 DPI PNGs</button>
+      <button type="button" class="pill-btn" id="btn-print">Browser Print</button>
       <a href="static-cards.html" class="pill-btn">Original Static Cards</a>
       <a href="index.html" class="pill-btn">3D Studio</a>
     </div>
@@ -1485,10 +1487,10 @@
       foldLeaf.addEventListener('click', () => set3DOpen(!is3DOpen));
       foldBtn.addEventListener('click', () => set3DOpen(!is3DOpen));
 
-      // Print / Save Exact A4 Landscape PDF
+      // Print / Save Exact A4 Landscape PDF (Browser Print)
       document.getElementById('btn-print').addEventListener('click', () => window.print());
 
-      // Export 300 DPI A4 PNGs (Side 1 Outside + Side 2 Inside)
+      const exportPdfBtn = document.getElementById('btn-export-pdf');
       const exportBtn = document.getElementById('btn-export-png');
       const statusBanner = document.getElementById('status-banner');
 
@@ -1497,48 +1499,120 @@
         statusBanner.className = 'status-banner show' + (isErr ? ' err' : '');
       }
 
+      async function renderBothSheets300DPI() {
+        await document.fonts.ready;
+        const outEl = document.getElementById('sheet-outside');
+        const inEl = document.getElementById('sheet-inside');
+        // Exact 300 DPI A4 Landscape = 3508 x 2480 px
+        const scale = 3508 / outEl.offsetWidth;
+
+        const c1 = await window.html2canvas(outEl, {
+          scale,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: '#F2F3F0',
+          imageTimeout: 0,
+          logging: false
+        });
+
+        const c2 = await window.html2canvas(inEl, {
+          scale,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: '#F2F3F0',
+          imageTimeout: 0,
+          logging: false
+        });
+
+        return { c1, c2 };
+      }
+
+      // Direct High-Resolution 300 DPI 2-Page A4 Landscape PDF Export (Konica Minolta Ready!)
+      exportPdfBtn.addEventListener('click', async () => {
+        if (typeof window.html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
+          showBanner('PDF export libraries are still loading or offline. Use "Browser Print" as a fallback.', true);
+          return;
+        }
+
+        const was3D = fold3dView.classList.contains('active');
+        if (was3D) sheetsView.classList.remove('hidden');
+
+        exportPdfBtn.disabled = true;
+        exportPdfBtn.textContent = 'Building 300 DPI A4 PDF...';
+        statusBanner.classList.remove('show', 'err');
+
+        try {
+          const { c1, c2 } = await renderBothSheets300DPI();
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({
+            orientation: 'landscape',
+            unit: 'mm',
+            format: 'a4',
+            compress: true
+          });
+
+          // Use 0.98-quality JPEG for ultra-sharp 300 DPI photo clarity with fast Konica Minolta spooling
+          const img1 = c1.toDataURL('image/jpeg', 0.98);
+          const img2 = c2.toDataURL('image/jpeg', 0.98);
+
+          pdf.addImage(img1, 'JPEG', 0, 0, 297, 210, undefined, 'FAST');
+          pdf.addPage('a4', 'landscape');
+          pdf.addImage(img2, 'JPEG', 0, 0, 297, 210, undefined, 'FAST');
+
+          const filename = `MPC-A4-Sample${currentSample}-300DPI-PrintReady.pdf`;
+          pdf.save(filename);
+
+          showBanner(`Downloaded 2-page 300 DPI A4 PDF (${filename} — ${c1.width}×${c1.height}px per page). Print 2-Sided / Left Bind (Short Edge) on your Konica Minolta!`);
+        } catch (err) {
+          if (window.location.protocol === 'file:') {
+            showBanner('Browser security blocks 300 DPI canvas export on file://. Open via your GitHub Pages URL or double-click "launch-print-studio.bat" (then open /a4-solesolevaki-cards.html) to download the 300 DPI A4 PDF.', true);
+          } else {
+            showBanner('PDF export error: ' + err.message, true);
+          }
+        } finally {
+          if (was3D) sheetsView.classList.add('hidden');
+          exportPdfBtn.disabled = false;
+          exportPdfBtn.textContent = 'Download 300 DPI A4 PDF';
+        }
+      });
+
+      // Export 300 DPI A4 PNGs (Side 1 Outside + Side 2 Inside)
       exportBtn.addEventListener('click', async () => {
         if (typeof window.html2canvas !== 'function') {
-          showBanner('PNG export library is loading or offline. Use "Print / Save A4 PDF" for exact A4 print output.', true);
+          showBanner('PNG export library is loading or offline. Use "Browser Print" for A4 print output.', true);
           return;
         }
         const was3D = fold3dView.classList.contains('active');
         if (was3D) sheetsView.classList.remove('hidden');
 
         exportBtn.disabled = true;
-        exportBtn.textContent = 'Rendering 300 DPI A4...';
+        exportBtn.textContent = 'Rendering 300 DPI PNGs...';
         statusBanner.classList.remove('show', 'err');
 
         try {
-          await document.fonts.ready;
-          const outEl = document.getElementById('sheet-outside');
-          const inEl = document.getElementById('sheet-inside');
-          // 1122px * 3.125 = ~3506px wide (true 300 DPI A4 297mm x 210mm)
-          const scale = 3508 / outEl.offsetWidth;
+          const { c1, c2 } = await renderBothSheets300DPI();
 
-          const c1 = await window.html2canvas(outEl, { scale, useCORS: true, allowTaint: false, backgroundColor: '#F2F3F0', logging: false });
           const a1 = document.createElement('a');
           a1.download = `MPC-A4-Sample${currentSample}-Side1-Outside-300DPI.png`;
           a1.href = c1.toDataURL('image/png', 1.0);
           document.body.appendChild(a1); a1.click(); a1.remove();
 
-          const c2 = await window.html2canvas(inEl, { scale, useCORS: true, allowTaint: false, backgroundColor: '#F2F3F0', logging: false });
           const a2 = document.createElement('a');
           a2.download = `MPC-A4-Sample${currentSample}-Side2-Inside-300DPI.png`;
           a2.href = c2.toDataURL('image/png', 1.0);
           document.body.appendChild(a2); a2.click(); a2.remove();
 
-          showBanner(`Exported both A4 300 DPI print sheets for Sample ${currentSample} (${c1.width}×${c1.height}px each) — ready for duplex A4 vertical-fold printing!`);
+          showBanner(`Exported both A4 300 DPI print PNGs for Sample ${currentSample} (${c1.width}×${c1.height}px each) — ready for duplex A4 printing!`);
         } catch (err) {
           if (window.location.protocol === 'file:') {
-            showBanner('Browser security blocks PNG export on file://. Double-click "launch-print-studio.bat" (or open via your GitHub Pages URL) for 300 DPI PNGs — or click "Print / Save A4 PDF" right now.', true);
+            showBanner('Browser security blocks PNG export on file://. Open via your GitHub Pages URL or double-click "launch-print-studio.bat" for 300 DPI PNGs.', true);
           } else {
             showBanner('Export error: ' + err.message, true);
           }
         } finally {
           if (was3D) sheetsView.classList.add('hidden');
           exportBtn.disabled = false;
-          exportBtn.textContent = 'Export A4 300 DPI PNGs';
+          exportBtn.textContent = 'Export 300 DPI PNGs';
         }
       });
 

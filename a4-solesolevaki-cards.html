@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A4 Vertical-Fold Solesolevaki Cards (3 Samples) | Ministry of Policing &amp; Communications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+  <style>
+    :root {
+      --alabaster: #F2F3F0;
+      --ivory: #FAF8F3;
+      --ink-dark: #1C232B;
+      --ink-muted: #4C555E;
+      --crimson: #8C1628;
+      --crimson-bright: #B81D34;
+      --crimson-deep: #580B18;
+      --pine: #244D38;
+      --gold: #C69C4E;
+      --gold-light: #EAD19E;
+
+      --font-script: 'Alex Brush', 'Brush Script MT', cursive;
+      --font-brush: 'Caveat', 'Segoe Script', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* A4 Landscape Screen Preview Width (297mm x 210mm ratio = 1.41428) */
+      --a4-w: min(94vw, 1122px);
+      --a4-h: calc(var(--a4-w) * 210 / 297);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background: #12151B;
+      color: #F4F6F8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.4rem 1.25rem 3.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       STUDIO TOOLBAR (HIDDEN IN PRINT)
+       ============================================================ */
+    .studio-top {
+      width: 100%;
+      max-width: 1122px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .studio-top h1 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: #FAF8F3;
+    }
+
+    .studio-top p {
+      font-size: 0.76rem;
+      color: #9DA8B6;
+      margin-top: 0.2rem;
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #D4DCE6;
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold);
+      color: #FFF;
+    }
+
+    .pill-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      color: #FFF;
+    }
+
+    .pill-btn.gold-btn {
+      background: rgba(198, 156, 78, 0.16);
+      border-color: rgba(198, 156, 78, 0.45);
+      color: var(--gold-light);
+    }
+
+    .pill-btn.crimson-btn {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      border-color: rgba(234, 209, 158, 0.5);
+      color: #FFF9EE;
+    }
+
+    .controls-bar {
+      width: 100%;
+      max-width: 1122px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .recipient-field {
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFF;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      width: 230px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.74rem;
+      color: #C7D1DC;
+      cursor: pointer;
+    }
+
+    .status-banner {
+      width: 100%;
+      max-width: 1122px;
+      display: none;
+      margin-bottom: 1.15rem;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      background: rgba(198, 156, 78, 0.16);
+      border: 1px solid rgba(198, 156, 78, 0.45);
+      color: #F6E9CE;
+      font-size: 0.76rem;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.err { background: rgba(184, 29, 52, 0.24); border-color: rgba(235, 92, 114, 0.55); color: #FFE1E6; }
+
+    /* ============================================================
+       A4 PRINT SHEETS VIEW (SIDE 1 OUTSIDE + SIDE 2 INSIDE)
+       ============================================================ */
+    .sheets-view {
+      width: 100%;
+      max-width: 1122px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .sheets-view.hidden { display: none; }
+
+    .sheet-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .sheet-meta {
+      width: var(--a4-w);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #A6B2C0;
+    }
+
+    .sheet-meta strong { color: #F4F6F8; font-weight: 600; }
+
+    /* Exact A4 Landscape Canvas (297mm x 210mm) Split Vertically into 2 A5 Panels */
+    .a4-sheet {
+      position: relative;
+      width: var(--a4-w);
+      height: var(--a4-h);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #F2F3F0;
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.58);
+      overflow: hidden;
+    }
+
+    /* Center Vertical Fold Guide */
+    .fold-guide {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      border-left: 1.5px dashed rgba(140, 22, 40, 0.35);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .fold-guide::after {
+      content: 'VERTICAL FOLD';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--crimson);
+      font-size: 0.52rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 2px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    body.hide-fold-guide .fold-guide {
+      display: none !important;
+    }
+
+    /* ============================================================
+       A5 PANEL SHARED STYLES
+       ============================================================ */
+    .a5-panel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Editorial Photography Color Grading & Gallery Frame */
+    .editorial-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+      filter: contrast(1.05) saturate(1.08) brightness(1.02);
+    }
+
+    .photo-mat-frame {
+      position: relative;
+      background: #FFFFFF;
+      padding: 9px;
+      box-shadow: 0 12px 30px rgba(15, 20, 28, 0.16);
+      border: 1px solid rgba(198, 156, 78, 0.42);
+    }
+
+    .photo-mat-frame .photo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .photo-mat-frame .photo-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.16);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       BACK COVER (OUTSIDE LEFT — A5)
+       ============================================================ */
+    .panel-back-cover {
+      background: linear-gradient(160deg, #FAF8F3 0%, #EFECE3 100%);
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 2.6rem 2.2rem 2.2rem;
+    }
+
+    .panel-back-cover::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson-bright));
+    }
+
+    .panel-back-cover::after {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(198, 156, 78, 0.36);
+      pointer-events: none;
+    }
+
+    .back-center {
+      position: relative;
+      z-index: 2;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .back-crest {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.14));
+    }
+
+    .back-ministry {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #16202C;
+      line-height: 1.22;
+    }
+
+    .back-rule {
+      width: 86px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), transparent);
+    }
+
+    .back-motto {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #5B646E;
+    }
+
+    .back-footer {
+      position: relative;
+      z-index: 2;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       FRONT COVER (OUTSIDE RIGHT — A5, 3 SAMPLE LAYOUTS)
+       ============================================================ */
+    .panel-front-cover {
+      background: linear-gradient(160deg, #FAF8F3 0%, #EFECE3 100%);
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.75rem 1.85rem 1.6rem;
+    }
+
+    .panel-front-cover::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--gold), var(--crimson));
+      z-index: 4;
+    }
+
+    .panel-front-cover::after {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(198, 156, 78, 0.4);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .front-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      padding-top: 0.25rem;
+    }
+
+    .front-crest {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .front-ministry-title {
+      text-align: left;
+      padding-left: 0.8rem;
+      border-left: 2px solid rgba(140, 22, 40, 0.65);
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #161E26;
+    }
+
+    .front-photo-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0.95rem 0;
+    }
+
+    .front-photo-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      max-height: 350px;
+    }
+
+    .front-caption-strip {
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      bottom: 9px;
+      padding: 0.45rem 0.75rem;
+      background: linear-gradient(90deg, rgba(88, 11, 24, 0.9), rgba(22, 32, 44, 0.85));
+      color: #FAF3E3;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .front-title-block {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding-bottom: 0.2rem;
+    }
+
+    .front-eyebrow {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .front-script {
+      font-family: var(--font-script);
+      font-size: 3.1rem;
+      color: #1A2128;
+      line-height: 0.92;
+      margin: 0.12rem 0 0.1rem;
+    }
+
+    .front-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #3A434D;
+    }
+
+    /* Sample 3 Crimson Front Cover Variant */
+    .sample-3 .panel-front-cover {
+      background: linear-gradient(160deg, #7C1022 0%, #520A16 55%, #2D060D 100%);
+      color: #FAF6EE;
+    }
+    .sample-3 .front-ministry-title {
+      color: #FFF9EE;
+      border-left-color: rgba(234, 209, 158, 0.75);
+    }
+    .sample-3 .front-eyebrow { color: var(--gold-light); }
+    .sample-3 .front-script { color: #F3DFB2; }
+    .sample-3 .front-sub { color: #EADFD0; }
+    .sample-3 .front-photo-frame {
+      border-radius: 140px 140px 8px 8px;
+      padding: 8px;
+    }
+    .sample-3 .front-photo-frame .photo-inner {
+      border-radius: 132px 132px 4px 4px;
+    }
+
+    /* ============================================================
+       INSIDE LEFT (PHOTOGRAPHY SHOWCASE — A5)
+       ============================================================ */
+    .panel-inside-left {
+      background: linear-gradient(160deg, #FAF8F3 0%, #F1EFE8 100%);
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.85rem 1.85rem 1.65rem;
+    }
+
+    .panel-inside-left::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson-bright));
+      z-index: 4;
+    }
+
+    .panel-inside-left::after {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(198, 156, 78, 0.36);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .inside-left-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .inside-left-kicker {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.3rem;
+    }
+
+    .inside-left-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.24rem;
+      line-height: 1.28;
+      color: #1A2430;
+    }
+
+    .inside-photo-wrap {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .inside-single-photo {
+      width: 100%;
+      height: 100%;
+      min-height: 295px;
+      max-height: 365px;
+    }
+
+    .inside-dual-photo {
+      width: 100%;
+      height: 48%;
+      min-height: 155px;
+    }
+
+    .inside-left-caption {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(198, 156, 78, 0.32);
+    }
+
+    .inside-left-caption p {
+      font-size: 0.68rem;
+      line-height: 1.5;
+      color: #4D5660;
+      margin-bottom: 0.35rem;
+    }
+
+    .inside-left-caption span {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    /* ============================================================
+       INSIDE RIGHT — ORIGINAL ALABASTER OPTION 1 DESIGN (PRESERVED!)
+       ============================================================ */
+    .panel-alabaster-opt1 {
+      background:
+        linear-gradient(90deg, #F2F3F0 0%, #F2F3F0 58%, rgba(242, 243, 240, 0.85) 68%, rgba(242, 243, 240, 0) 82%),
+        url('assets/wreath-light.jpg') right -95px center / auto 100% no-repeat,
+        #F2F3F0;
+      color: #222629;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1.65rem 1.2rem 1.55rem 1.85rem;
+    }
+
+    .panel-alabaster-opt1::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--gold), var(--crimson));
+      z-index: 4;
+    }
+
+    .opt1-col {
+      position: relative;
+      z-index: 3;
+      width: 72%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .opt1-ministry-top {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .opt1-crest {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.14));
+    }
+
+    .opt1-ministry-label {
+      text-align: left;
+      padding-left: 0.7rem;
+      border-left: 2px solid rgba(140, 22, 40, 0.65);
+    }
+
+    .opt1-ministry-label strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.14;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #161E26;
+      font-weight: 700;
+    }
+
+    .opt1-tower {
+      width: 62px;
+      height: 74px;
+      margin-bottom: 0.2rem;
+    }
+
+    .opt1-recipient {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.25rem;
+    }
+    .opt1-recipient.has-value { display: block; }
+
+    .opt1-merry {
+      font-size: 1.15rem;
+      font-weight: 300;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #202428;
+      margin-left: 0.34em;
+      line-height: 1;
+    }
+
+    .opt1-christmas {
+      font-family: var(--font-script);
+      font-size: 3.65rem;
+      font-weight: 400;
+      color: #16191D;
+      line-height: 0.88;
+      margin: 0.06rem 0 0.22rem;
+    }
+
+    .opt1-newyear {
+      font-family: var(--font-brush);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: #3D4349;
+      margin-bottom: 0.65rem;
+    }
+
+    .opt1-body {
+      max-width: 340px;
+      font-size: 0.72rem;
+      line-height: 1.62;
+      color: #484F56;
+      margin-bottom: 0.75rem;
+    }
+
+    .opt1-bow {
+      width: 52px;
+      height: 46px;
+      margin-bottom: 0.45rem;
+      filter: drop-shadow(0 4px 6px rgba(72, 12, 22, 0.2));
+    }
+
+    .opt1-foot {
+      font-size: 0.54rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6B727A;
+      font-weight: 500;
+    }
+    .opt1-foot b { color: var(--crimson); font-weight: 600; }
+
+    /* ============================================================
+       INTERACTIVE 3D VERTICAL FOLD PREVIEW MODE
+       ============================================================ */
+    .fold3d-view {
+      width: 100%;
+      max-width: 1122px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.5rem 0 1.5rem;
+    }
+    .fold3d-view.active { display: flex; }
+
+    .fold3d-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .fold3d-scene {
+      --fw: min(44vw, 495px);
+      --fh: calc(var(--fw) * 210 / 148.5);
+      position: relative;
+      width: var(--fw);
+      height: var(--fh);
+      perspective: 2400px;
+    }
+
+    .fold3d-book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.42, 0, 0.58, 1);
+      transform: translateX(0);
+    }
+    .fold3d-book.is-open { transform: translateX(50%); }
+
+    .fold3d-leaf {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.42, 0, 0.58, 1);
+      z-index: 4;
+      cursor: pointer;
+    }
+    .fold3d-book.is-open .fold3d-leaf { transform: rotateY(-180deg); }
+
+    .fold3d-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      transition: opacity 0.01s linear 0.44s, visibility 0.01s linear 0.44s;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48);
+    }
+
+    .fold3d-front-wrap { transform: rotateY(0deg) translateZ(1px); opacity: 1; visibility: visible; }
+    .fold3d-book.is-open .fold3d-front-wrap { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .fold3d-left-wrap { transform: rotateY(180deg) translateZ(1px); opacity: 0; visibility: hidden; pointer-events: none; }
+    .fold3d-book.is-open .fold3d-left-wrap { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    .fold3d-right-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42);
+    }
+
+    /* ============================================================
+       COMMERCIAL A4 LANDSCAPE DUPLEX PRINT (ZERO SPILLOVER!)
+       Page 1 = Side 1 Outside | Page 2 = Side 2 Inside
+       ============================================================ */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      html, body {
+        width: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .studio-top,
+      .controls-bar,
+      .status-banner,
+      .sheet-meta,
+      .fold3d-view {
+        display: none !important;
+      }
+
+      .sheets-view,
+      .sheets-view.hidden {
+        display: block !important;
+        max-width: none !important;
+        width: 297mm !important;
+        gap: 0 !important;
+      }
+
+      .sheet-block {
+        display: block !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+
+      .sheet-block:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .a4-sheet {
+        width: 297mm !important;
+        height: 210mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="sample-1">
+
+  <!-- Studio Header -->
+  <header class="studio-top">
+    <div>
+      <h1>A4 Vertical-Fold Solesolevaki Cards (3 Samples)</h1>
+      <p>Exact A4 Landscape (297×210mm) folded vertically into A5 • Outside &amp; Inside Solesolevaki Photos • Original Alabaster Option 1 Inside Right</p>
+    </div>
+    <div class="tab-row" role="tablist" aria-label="Select Sample">
+      <button type="button" class="pill-btn active" data-sample="1">Sample 1: Village Outreach</button>
+      <button type="button" class="pill-btn" data-sample="2">Sample 2: Bure Heritage</button>
+      <button type="button" class="pill-btn" data-sample="3">Sample 3: Crimson Unity</button>
+    </div>
+  </header>
+
+  <!-- View Mode & Export Controls -->
+  <div class="controls-bar">
+    <div class="controls-group">
+      <button type="button" class="pill-btn active" id="mode-sheets">A4 Print Sheets (Side 1 &amp; 2)</button>
+      <button type="button" class="pill-btn" id="mode-3d">Interactive 3D Vertical Fold</button>
+      <input type="text" id="recipient-input" class="recipient-field" placeholder="Optional: To (Partner Name)" maxlength="65" />
+      <label class="toggle-label">
+        <input type="checkbox" id="chk-fold-guide" checked />
+        Show fold guide
+      </label>
+    </div>
+
+    <div class="controls-group">
+      <button type="button" class="pill-btn crimson-btn" id="btn-export-png">Export A4 300 DPI PNGs</button>
+      <button type="button" class="pill-btn gold-btn" id="btn-print">Print / Save A4 PDF</button>
+      <a href="static-cards.html" class="pill-btn">Original Static Cards</a>
+      <a href="index.html" class="pill-btn">3D Studio</a>
+    </div>
+  </div>
+
+  <div class="status-banner" id="status-banner" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       VIEW 1: A4 PRINT SHEETS (SIDE 1 OUTSIDE + SIDE 2 INSIDE)
+       ============================================================ -->
+  <main class="sheets-view" id="sheets-view">
+    <!-- SHEET 1: OUTSIDE (BACK COVER | FRONT COVER) -->
+    <div class="sheet-block">
+      <div class="sheet-meta">
+        <span><strong>Sheet 1 — OUTSIDE (A4 Landscape, 297×210mm)</strong> &nbsp;|&nbsp; Left: Back Cover &nbsp;•&nbsp; Right: Front Cover</span>
+        <span id="meta-sample-1">Sample 1: Village Outreach</span>
+      </div>
+
+      <div class="a4-sheet" id="sheet-outside">
+        <div class="fold-guide" aria-hidden="true"></div>
+
+        <!-- BACK COVER (LEFT HALF OF A4 OUTSIDE) -->
+        <section class="a5-panel panel-back-cover" aria-label="Back Cover">
+          <div style="height:8px;"></div>
+          <div class="back-center">
+            <img src="Coat_of_arms_of_Fiji.svg" alt="Coat of Arms of Fiji" class="back-crest" />
+            <div class="back-ministry">Ministry of Policing<br />&amp; Communications</div>
+            <div class="back-rule" aria-hidden="true"></div>
+            <p class="back-motto">Safer Communities • Connected Nation • Cyber Resilience</p>
+          </div>
+          <footer class="back-footer">Season's Greetings &nbsp;•&nbsp; 2026 — 2027</footer>
+        </section>
+
+        <!-- FRONT COVER (RIGHT HALF OF A4 OUTSIDE) -->
+        <section class="a5-panel panel-front-cover" id="front-cover-panel" aria-label="Front Cover">
+          <header class="front-header">
+            <img src="Coat_of_arms_of_Fiji.svg" alt="Coat of Arms of Fiji" class="front-crest" />
+            <div class="front-ministry-title">Ministry of Policing<br />&amp; Communications</div>
+          </header>
+
+          <div class="front-photo-stage">
+            <div class="photo-mat-frame front-photo-frame">
+              <div class="photo-inner">
+                <img id="front-photo-img" src="assets/solesolevaki-1.jpg" alt="Solesolevaki Community Outreach" class="editorial-photo" />
+              </div>
+              <div class="front-caption-strip">
+                <span id="front-caption-left">Solesolevaki Community Outreach</span>
+                <span>2026 — 2027</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="front-title-block">
+            <p class="front-eyebrow">Official Season's Greetings</p>
+            <h2 class="front-script">Merry Christmas</h2>
+            <p class="front-sub">&amp; Happy New Year 2027</p>
+          </footer>
+        </section>
+      </div>
+    </div>
+
+    <!-- SHEET 2: INSIDE (INSIDE LEFT PHOTO | INSIDE RIGHT ALABASTER OPTION 1) -->
+    <div class="sheet-block">
+      <div class="sheet-meta">
+        <span><strong>Sheet 2 — INSIDE (A4 Landscape, 297×210mm)</strong> &nbsp;|&nbsp; Left: Solesolevaki Photo &nbsp;•&nbsp; Right: Original Alabaster Option 1</span>
+        <span>Flip on Short Edge for Duplex A4 Printing</span>
+      </div>
+
+      <div class="a4-sheet" id="sheet-inside">
+        <div class="fold-guide" aria-hidden="true"></div>
+
+        <!-- INSIDE LEFT (PROFESSIONAL FRAMED SOLESOLEVAKI PHOTOGRAPHY) -->
+        <section class="a5-panel panel-inside-left" id="inside-left-panel" aria-label="Inside Left Solesolevaki Photography">
+          <header class="inside-left-header">
+            <p class="inside-left-kicker">Solesolevaki &nbsp;•&nbsp; Together We Serve</p>
+            <p class="inside-left-quote" id="inside-quote">“Strength in community, trust in service, and connectivity across every island.”</p>
+          </header>
+
+          <div class="inside-photo-wrap" id="inside-photo-wrap">
+            <!-- Populated cleanly per Sample (1 large photo or curated dual photo) -->
+          </div>
+
+          <footer class="inside-left-caption">
+            <p id="inside-caption-text">Celebrating a year of Solesolevaki partnership—empowering villages, youth, and maritime communities across Fiji.</p>
+            <span>Safe &nbsp;•&nbsp; Connected &nbsp;•&nbsp; Resilient</span>
+          </footer>
+        </section>
+
+        <!-- INSIDE RIGHT — ORIGINAL ALABASTER OPTION 1 DESIGN (PRESERVED!) -->
+        <section class="a5-panel panel-alabaster-opt1" id="inside-right-panel" aria-label="Inside Right: Original Alabaster Option 1">
+          <div class="opt1-col">
+            <div class="opt1-ministry-top">
+              <img src="Coat_of_arms_of_Fiji.svg" alt="Coat of Arms of Fiji" class="opt1-crest" />
+              <div class="opt1-ministry-label">
+                <strong>Ministry of Policing<br />&amp; Communications</strong>
+              </div>
+            </div>
+
+            <!-- Communications Signal Tower Christmas Tree -->
+            <svg class="opt1-tower" viewBox="0 0 110 125" fill="none" aria-hidden="true">
+              <path d="M39 14 A18 18 0 0 1 71 14" stroke="#2A6D8A" stroke-width="1.25" stroke-linecap="round" opacity="0.7" />
+              <path d="M44 19 A12 12 0 0 1 66 19" stroke="#2A6D8A" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+              <polygon points="55,6 57.2,13.5 65,16 57.2,18.5 55,26 52.8,18.5 45,16 52.8,13.5" fill="#C69C4E" />
+              <circle cx="55" cy="16" r="2.2" fill="#8C1628" />
+              <path d="M55 26 L30 98 L55 108 L80 98 Z" fill="rgba(140, 22, 40, 0.05)" stroke="#24303B" stroke-width="1.35" stroke-linejoin="round" />
+              <line x1="55" y1="26" x2="55" y2="108" stroke="#24303B" stroke-width="1.05" opacity="0.55" />
+              <path d="M46 50 L68 72 M64 50 L42 72 M42 72 L75 94 M68 72 L35 94" stroke="#364655" stroke-width="0.95" opacity="0.7" />
+              <path d="M46 50 Q55 56 64 50" stroke="#C69C4E" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M40 72 Q55 80 70 72" stroke="#2A6D8A" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M33 95 Q55 104 77 95" stroke="#C69C4E" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="55" cy="53" r="3" fill="#B51F38" />
+              <circle cx="40" cy="72" r="2.5" fill="#2A6D8A" />
+              <circle cx="70" cy="72" r="2.5" fill="#C69C4E" />
+              <circle cx="55" cy="76" r="3.2" fill="#B51F38" />
+              <circle cx="33" cy="95" r="2.6" fill="#C69C4E" />
+              <circle cx="77" cy="95" r="2.6" fill="#2A6D8A" />
+              <path d="M47 108 L55 104 L63 108 L63 114 C63 118 59.5 121 55 123 C50.5 121 47 118 47 114 Z" fill="#8C1628" stroke="#C69C4E" stroke-width="1" />
+            </svg>
+
+            <p class="opt1-recipient" id="opt1-recipient"></p>
+
+            <p class="opt1-merry">Merry</p>
+            <h2 class="opt1-christmas">Christmas</h2>
+            <p class="opt1-newyear">And Happy New Year 2027</p>
+
+            <p class="opt1-body">
+              May your Christmas be merry, safe, and bright, and may 2027 bring peace, unity,
+              and prosperity to every home and island as we continue safeguarding communities
+              and connecting our nation.
+            </p>
+
+            <svg class="opt1-bow" viewBox="0 0 70 65" aria-hidden="true">
+              <path d="M32 26 L14 60 L22 56 L28 61 L35 28 Z" fill="#6F0C1C" />
+              <path d="M38 26 L56 60 L48 56 L42 61 L35 28 Z" fill="#5D0917" />
+              <path d="M33 24 C18 8, 6 14, 10 26 C13 35, 25 32, 33 27 Z" fill="#8E1528" />
+              <path d="M37 24 C52 8, 64 14, 60 26 C57 35, 45 32, 37 27 Z" fill="#8E1528" />
+              <path d="M31 24 C21 16, 14 20, 17 25 C20 28, 26 27, 31 26 Z" fill="#470611" opacity="0.55" />
+              <path d="M39 24 C49 16, 56 20, 53 25 C50 28, 44 27, 39 26 Z" fill="#470611" opacity="0.55" />
+              <rect x="30.5" y="19.5" width="9" height="10" rx="3.2" fill="#7D1022" stroke="#B82A41" stroke-width="0.6" />
+            </svg>
+
+            <p class="opt1-foot">
+              <b>Safer Communities</b> &nbsp;•&nbsp; Connected Nation &nbsp;•&nbsp; <b>Cyber Resilience</b>
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       VIEW 2: INTERACTIVE 3D VERTICAL FOLD PREVIEW
+       ============================================================ -->
+  <section class="fold3d-view" id="fold3d-view" aria-label="Interactive 3D Vertical Fold Preview">
+    <div class="fold3d-bar">
+      <button type="button" class="pill-btn crimson-btn" id="btn-3d-toggle">Open Folded A4 Card</button>
+      <span style="font-size:0.74rem;color:#A6B2C0;">Click the cover or button to preview the vertical A4 fold</span>
+    </div>
+
+    <div class="fold3d-scene">
+      <div class="fold3d-book" id="fold3d-book">
+        <div class="fold3d-right-wrap" id="fold3d-right-slot"></div>
+        <div class="fold3d-leaf" id="fold3d-leaf" role="button" tabindex="0" aria-label="Toggle vertical fold">
+          <div class="fold3d-face fold3d-front-wrap" id="fold3d-front-slot"></div>
+          <div class="fold3d-face fold3d-left-wrap" id="fold3d-left-slot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const SAMPLES = {
+        1: {
+          label: 'Sample 1: Village Outreach',
+          frontPhoto: 'assets/solesolevaki-1.jpg',
+          frontCaption: 'Solesolevaki Village & Youth Outreach',
+          insideQuote: '“Strength in community, trust in service, and connectivity across every island.”',
+          insideCaption: 'Celebrating Solesolevaki outreach—empowering communities, supporting youth, and strengthening public trust across Fiji.',
+          insidePhotos: [
+            { src: 'assets/solesolevaki-3.jpg', alt: 'Traditional Fijian bure Solesolevaki gathering' }
+          ]
+        },
+        2: {
+          label: 'Sample 2: Bure Heritage',
+          frontPhoto: 'assets/solesolevaki-3.jpg',
+          frontCaption: 'Solesolevaki Community Bure Gathering',
+          insideQuote: '“United in heritage, safeguarding communities and connecting our rural and maritime islands.”',
+          insideCaption: 'Honouring the spirit of Solesolevaki—bringing leaders, women’s groups, and youth together for a safer, connected Fiji.',
+          insidePhotos: [
+            { src: 'assets/solesolevaki-2.jpg', alt: 'Solesolevaki women and community gathering under marquee' },
+            { src: 'assets/solesolevaki-1.jpg', alt: 'Village Solesolevaki outreach group with solar panels' }
+          ]
+        },
+        3: {
+          label: 'Sample 3: Crimson Unity',
+          frontPhoto: 'assets/solesolevaki-2.jpg',
+          frontCaption: 'Solesolevaki Unity & Island Resilience',
+          insideQuote: '“Walking together with our communities toward a safer, inclusive, and resilient 2027.”',
+          insideCaption: 'From village outreach to national strategy—thank you for standing together in the spirit of Solesolevaki.',
+          insidePhotos: [
+            { src: 'assets/solesolevaki-1.jpg', alt: 'Village Solesolevaki community awardees' },
+            { src: 'assets/solesolevaki-3.jpg', alt: 'Bure community partnership gathering' }
+          ]
+        }
+      };
+
+      let currentSample = 1;
+      let is3DOpen = false;
+
+      const frontPhotoImg = document.getElementById('front-photo-img');
+      const frontCaptionLeft = document.getElementById('front-caption-left');
+      const insideQuote = document.getElementById('inside-quote');
+      const insidePhotoWrap = document.getElementById('inside-photo-wrap');
+      const insideCaptionText = document.getElementById('inside-caption-text');
+      const metaSample1 = document.getElementById('meta-sample-1');
+      const sampleBtns = document.querySelectorAll('[data-sample]');
+
+      function renderSample(id) {
+        currentSample = Number(id);
+        const s = SAMPLES[currentSample];
+        document.body.classList.remove('sample-1', 'sample-2', 'sample-3');
+        document.body.classList.add('sample-' + currentSample);
+        sampleBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.sample) === currentSample));
+
+        frontPhotoImg.src = s.frontPhoto;
+        frontCaptionLeft.textContent = s.frontCaption;
+        insideQuote.textContent = s.insideQuote;
+        insideCaptionText.textContent = s.insideCaption;
+        metaSample1.textContent = s.label;
+
+        insidePhotoWrap.innerHTML = '';
+        const isDual = s.insidePhotos.length > 1;
+        s.insidePhotos.forEach((p) => {
+          const frame = document.createElement('div');
+          frame.className = 'photo-mat-frame ' + (isDual ? 'inside-dual-photo' : 'inside-single-photo');
+          frame.innerHTML = `<div class="photo-inner"><img src="${p.src}" alt="${p.alt}" class="editorial-photo" /></div>`;
+          insidePhotoWrap.appendChild(frame);
+        });
+
+        sync3DClones();
+      }
+
+      sampleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => renderSample(btn.dataset.sample));
+      });
+
+      // Recipient Personalization
+      const recipientInput = document.getElementById('recipient-input');
+      const recipientEl = document.getElementById('opt1-recipient');
+      recipientInput.addEventListener('input', () => {
+        const v = recipientInput.value.trim();
+        recipientEl.textContent = v ? `To: ${v}` : '';
+        recipientEl.classList.toggle('has-value', Boolean(v));
+        sync3DClones();
+      });
+
+      // Fold Guide Toggle
+      document.getElementById('chk-fold-guide').addEventListener('change', (e) => {
+        document.body.classList.toggle('hide-fold-guide', !e.target.checked);
+      });
+
+      // View Mode Switcher (A4 Print Sheets vs Interactive 3D Fold)
+      const sheetsView = document.getElementById('sheets-view');
+      const fold3dView = document.getElementById('fold3d-view');
+      const modeSheetsBtn = document.getElementById('mode-sheets');
+      const mode3dBtn = document.getElementById('mode-3d');
+
+      function sync3DClones() {
+        document.getElementById('fold3d-front-slot').innerHTML = document.getElementById('front-cover-panel').outerHTML;
+        document.getElementById('fold3d-left-slot').innerHTML = document.getElementById('inside-left-panel').outerHTML;
+        document.getElementById('fold3d-right-slot').innerHTML = document.getElementById('inside-right-panel').outerHTML;
+      }
+
+      modeSheetsBtn.addEventListener('click', () => {
+        sheetsView.classList.remove('hidden');
+        fold3dView.classList.remove('active');
+        modeSheetsBtn.classList.add('active');
+        mode3dBtn.classList.remove('active');
+      });
+
+      mode3dBtn.addEventListener('click', () => {
+        sync3DClones();
+        sheetsView.classList.add('hidden');
+        fold3dView.classList.add('active');
+        mode3dBtn.classList.add('active');
+        modeSheetsBtn.classList.remove('active');
+      });
+
+      // Interactive 3D Fold Toggle
+      const foldBook = document.getElementById('fold3d-book');
+      const foldLeaf = document.getElementById('fold3d-leaf');
+      const foldBtn = document.getElementById('btn-3d-toggle');
+
+      function set3DOpen(next) {
+        is3DOpen = next;
+        foldBook.classList.toggle('is-open', is3DOpen);
+        foldBtn.textContent = is3DOpen ? 'Close Folded A4 Card' : 'Open Folded A4 Card';
+      }
+      foldLeaf.addEventListener('click', () => set3DOpen(!is3DOpen));
+      foldBtn.addEventListener('click', () => set3DOpen(!is3DOpen));
+
+      // Print / Save Exact A4 Landscape PDF
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      // Export 300 DPI A4 PNGs (Side 1 Outside + Side 2 Inside)
+      const exportBtn = document.getElementById('btn-export-png');
+      const statusBanner = document.getElementById('status-banner');
+
+      function showBanner(msg, isErr = false) {
+        statusBanner.textContent = msg;
+        statusBanner.className = 'status-banner show' + (isErr ? ' err' : '');
+      }
+
+      exportBtn.addEventListener('click', async () => {
+        if (typeof window.html2canvas !== 'function') {
+          showBanner('PNG export library is loading or offline. Use "Print / Save A4 PDF" for exact A4 print output.', true);
+          return;
+        }
+        const was3D = fold3dView.classList.contains('active');
+        if (was3D) sheetsView.classList.remove('hidden');
+
+        exportBtn.disabled = true;
+        exportBtn.textContent = 'Rendering 300 DPI A4...';
+        statusBanner.classList.remove('show', 'err');
+
+        try {
+          await document.fonts.ready;
+          const outEl = document.getElementById('sheet-outside');
+          const inEl = document.getElementById('sheet-inside');
+          // 1122px * 3.125 = ~3506px wide (true 300 DPI A4 297mm x 210mm)
+          const scale = 3508 / outEl.offsetWidth;
+
+          const c1 = await window.html2canvas(outEl, { scale, useCORS: true, allowTaint: false, backgroundColor: '#F2F3F0', logging: false });
+          const a1 = document.createElement('a');
+          a1.download = `MPC-A4-Sample${currentSample}-Side1-Outside-300DPI.png`;
+          a1.href = c1.toDataURL('image/png', 1.0);
+          document.body.appendChild(a1); a1.click(); a1.remove();
+
+          const c2 = await window.html2canvas(inEl, { scale, useCORS: true, allowTaint: false, backgroundColor: '#F2F3F0', logging: false });
+          const a2 = document.createElement('a');
+          a2.download = `MPC-A4-Sample${currentSample}-Side2-Inside-300DPI.png`;
+          a2.href = c2.toDataURL('image/png', 1.0);
+          document.body.appendChild(a2); a2.click(); a2.remove();
+
+          showBanner(`Exported both A4 300 DPI print sheets for Sample ${currentSample} (${c1.width}×${c1.height}px each) — ready for duplex A4 vertical-fold printing!`);
+        } catch (err) {
+          if (window.location.protocol === 'file:') {
+            showBanner('Browser security blocks PNG export on file://. Double-click "launch-print-studio.bat" (or open via your GitHub Pages URL) for 300 DPI PNGs — or click "Print / Save A4 PDF" right now.', true);
+          } else {
+            showBanner('Export error: ' + err.message, true);
+          }
+        } finally {
+          if (was3D) sheetsView.classList.add('hidden');
+          exportBtn.disabled = false;
+          exportBtn.textContent = 'Export A4 300 DPI PNGs';
+        }
+      });
+
+      // Initialize Sample 1
+      renderSample(1);
+    })();
+  </script>
+</body>
+</html>

@@ -753,6 +753,235 @@
     .opt1-foot b { color: var(--crimson); font-weight: 600; }
 
     /* ============================================================
+       FULL-BLEED PHOTOSHOP-COMPOSITE EDITORIAL MODES (SAMPLES 4, 5, 6)
+       Photo fills 100% edge-to-edge with cinematic gradients, bokeh & gold foil
+       ============================================================ */
+    body.fullbleed-mode .panel-front-cover {
+      padding: 1.85rem 1.85rem 1.75rem;
+      background: #0B1420;
+      color: #FFFDF8;
+    }
+
+    body.fullbleed-mode .panel-front-cover::after {
+      inset: 14px;
+      border: 1px solid rgba(243, 223, 178, 0.45);
+      z-index: 6;
+    }
+
+    body.fullbleed-mode .front-photo-stage {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      z-index: 1;
+    }
+
+    body.fullbleed-mode .front-photo-frame {
+      position: absolute;
+      inset: 0;
+      max-height: none;
+      min-height: 0;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    body.fullbleed-mode .front-photo-frame .photo-inner {
+      border-radius: 0;
+    }
+
+    body.fullbleed-mode .front-photo-frame .editorial-photo {
+      object-position: center 42%;
+      filter: contrast(1.08) saturate(1.14) brightness(0.95);
+    }
+
+    body.fullbleed-mode .front-caption-strip {
+      display: none;
+    }
+
+    /* Cinematic Photoshop Vignette, Top/Bottom Feathered Masks & Golden Bokeh */
+    body.fullbleed-mode .front-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Sample 4: Deep Crimson Cinema Composite */
+    body.sample-4 .front-photo-frame::after {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 224, 150, 0.28) 0%, transparent 26%),
+        radial-gradient(circle at 84% 26%, rgba(255, 210, 130, 0.22) 0%, transparent 22%),
+        radial-gradient(circle at 75% 78%, rgba(240, 195, 110, 0.22) 0%, transparent 24%),
+        linear-gradient(180deg,
+          rgba(7, 18, 34, 0.84) 0%,
+          rgba(7, 18, 34, 0.35) 23%,
+          rgba(7, 18, 34, 0.04) 45%,
+          rgba(88, 11, 24, 0.42) 68%,
+          rgba(72, 8, 18, 0.94) 88%,
+          rgba(52, 5, 13, 0.98) 100%);
+    }
+
+    /* Sample 5: Golden-Hour Luxury Heritage Composite */
+    body.sample-5 .front-photo-frame::after {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 222, 145, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 82% 18%, rgba(255, 232, 170, 0.3) 0%, transparent 24%),
+        radial-gradient(circle at 16% 76%, rgba(255, 214, 132, 0.24) 0%, transparent 26%),
+        linear-gradient(180deg,
+          rgba(26, 16, 10, 0.85) 0%,
+          rgba(26, 16, 10, 0.34) 24%,
+          rgba(26, 16, 10, 0.05) 48%,
+          rgba(32, 16, 10, 0.52) 72%,
+          rgba(22, 11, 7, 0.95) 92%,
+          rgba(16, 8, 5, 0.98) 100%);
+    }
+
+    /* Sample 6: Pacific Sky & Royal Velvet Composite */
+    body.sample-6 .front-photo-frame::after {
+      background:
+        radial-gradient(circle at 20% 24%, rgba(91, 200, 232, 0.24) 0%, transparent 28%),
+        radial-gradient(circle at 85% 75%, rgba(243, 223, 178, 0.25) 0%, transparent 26%),
+        linear-gradient(180deg,
+          rgba(8, 22, 42, 0.8) 0%,
+          rgba(8, 22, 42, 0.24) 24%,
+          rgba(8, 22, 42, 0.02) 48%,
+          rgba(110, 14, 30, 0.58) 73%,
+          rgba(78, 10, 22, 0.95) 92%,
+          rgba(48, 6, 14, 0.98) 100%);
+    }
+
+    body.fullbleed-mode .front-header {
+      z-index: 5;
+      padding-top: 0.35rem;
+    }
+
+    body.fullbleed-mode .front-crest {
+      width: 64px;
+      height: 64px;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    body.fullbleed-mode .front-ministry-title {
+      color: #FFFFFF;
+      border-left-color: rgba(243, 223, 178, 0.85);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      font-size: 1.24rem;
+    }
+
+    body.fullbleed-mode .front-title-block {
+      z-index: 5;
+      padding: 0.4rem 0.5rem 0.35rem;
+    }
+
+    body.fullbleed-mode .front-eyebrow {
+      color: #F3DFB2;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    body.fullbleed-mode .front-script {
+      font-size: 3.65rem;
+      color: #FFF4D6;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+      margin: 0.05rem 0 0.08rem;
+    }
+
+    body.fullbleed-mode .front-sub {
+      color: #F4EFE6;
+      font-size: 1.25rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Full-Bleed Photoshop Inside Left Page */
+    body.fullbleed-mode .panel-inside-left {
+      padding: 1.85rem 1.85rem 1.75rem;
+      background: #0D141D;
+      color: #FFFFFF;
+    }
+
+    body.fullbleed-mode .panel-inside-left::after {
+      border-color: rgba(243, 223, 178, 0.42);
+      z-index: 6;
+    }
+
+    body.fullbleed-mode .inside-photo-wrap {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      gap: 0;
+      z-index: 1;
+    }
+
+    body.fullbleed-mode .inside-single-photo,
+    body.fullbleed-mode .inside-dual-photo {
+      width: 100%;
+      min-height: 0;
+      max-height: none;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    body.fullbleed-mode .inside-single-photo {
+      height: 100%;
+    }
+
+    body.fullbleed-mode .inside-dual-photo {
+      height: 50%;
+    }
+
+    body.fullbleed-mode .inside-dual-photo:first-child {
+      border-bottom: 3px solid #D8B46E;
+    }
+
+    body.fullbleed-mode .inside-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg,
+          rgba(10, 18, 30, 0.82) 0%,
+          rgba(10, 18, 30, 0.25) 22%,
+          rgba(10, 18, 30, 0.02) 48%,
+          rgba(74, 10, 20, 0.45) 75%,
+          rgba(46, 7, 14, 0.94) 94%,
+          rgba(32, 5, 10, 0.98) 100%);
+    }
+
+    body.fullbleed-mode .inside-left-header,
+    body.fullbleed-mode .inside-left-caption {
+      z-index: 5;
+    }
+
+    body.fullbleed-mode .inside-left-kicker {
+      color: #F3DFB2;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    body.fullbleed-mode .inside-left-quote {
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    body.fullbleed-mode .inside-left-caption {
+      border-top-color: rgba(243, 223, 178, 0.35);
+    }
+
+    body.fullbleed-mode .inside-left-caption p {
+      color: #EDF2F7;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    body.fullbleed-mode .inside-left-caption span {
+      color: #F3DFB2;
+    }
+
+    /* ============================================================
        INTERACTIVE 3D VERTICAL FOLD PREVIEW MODE
        ============================================================ */
     .fold3d-view {
@@ -894,9 +1123,12 @@
       <p>Exact A4 Landscape (297×210mm) folded vertically into A5 • Outside &amp; Inside Solesolevaki Photos • Original Alabaster Option 1 Inside Right</p>
     </div>
     <div class="tab-row" role="tablist" aria-label="Select Sample">
-      <button type="button" class="pill-btn active" data-sample="1">Sample 1: Village Outreach</button>
-      <button type="button" class="pill-btn" data-sample="2">Sample 2: Bure Heritage</button>
-      <button type="button" class="pill-btn" data-sample="3">Sample 3: Crimson Unity</button>
+      <button type="button" class="pill-btn active" data-sample="4">Full-Bleed 1: Crimson Cinema</button>
+      <button type="button" class="pill-btn" data-sample="5">Full-Bleed 2: Golden Heritage</button>
+      <button type="button" class="pill-btn" data-sample="6">Full-Bleed 3: Pacific Velvet</button>
+      <button type="button" class="pill-btn" data-sample="1">Framed 1: Village</button>
+      <button type="button" class="pill-btn" data-sample="2">Framed 2: Bure</button>
+      <button type="button" class="pill-btn" data-sample="3">Framed 3: Crimson</button>
     </div>
   </header>
 
@@ -1110,7 +1342,8 @@
           ]
         },
         3: {
-          label: 'Sample 3: Crimson Unity',
+          label: 'Framed 3: Crimson Unity',
+          fullBleed: false,
           frontPhoto: 'assets/solesolevaki-2.jpg',
           frontCaption: 'Solesolevaki Unity & Island Resilience',
           insideQuote: '“Walking together with our communities toward a safer, inclusive, and resilient 2027.”',
@@ -1119,10 +1352,44 @@
             { src: 'assets/solesolevaki-1.jpg', alt: 'Village Solesolevaki community awardees' },
             { src: 'assets/solesolevaki-3.jpg', alt: 'Bure community partnership gathering' }
           ]
+        },
+        4: {
+          label: 'Full-Bleed 1: Crimson Cinema Composite',
+          fullBleed: true,
+          frontPhoto: 'assets/solesolevaki-1.jpg',
+          frontCaption: 'Solesolevaki Village & Youth Outreach',
+          insideQuote: '“Strength in community, trust in service, and connectivity across every island.”',
+          insideCaption: 'Celebrating a year of Solesolevaki partnership—empowering villages, youth, and maritime communities across Fiji.',
+          insidePhotos: [
+            { src: 'assets/solesolevaki-3.jpg', alt: 'Traditional Fijian bure Solesolevaki gathering' }
+          ]
+        },
+        5: {
+          label: 'Full-Bleed 2: Golden Heritage Composite',
+          fullBleed: true,
+          frontPhoto: 'assets/solesolevaki-3.jpg',
+          frontCaption: 'Solesolevaki Community Bure Gathering',
+          insideQuote: '“United in heritage, safeguarding communities and connecting our rural and maritime islands.”',
+          insideCaption: 'Honouring the spirit of Solesolevaki—bringing leaders, women’s groups, and youth together for a safer, connected Fiji.',
+          insidePhotos: [
+            { src: 'assets/solesolevaki-2.jpg', alt: 'Solesolevaki women and community gathering under marquee' },
+            { src: 'assets/solesolevaki-1.jpg', alt: 'Village Solesolevaki outreach group with solar panels' }
+          ]
+        },
+        6: {
+          label: 'Full-Bleed 3: Pacific Velvet Composite',
+          fullBleed: true,
+          frontPhoto: 'assets/solesolevaki-2.jpg',
+          frontCaption: 'Solesolevaki Unity & Island Resilience',
+          insideQuote: '“Walking together with our communities toward a safer, inclusive, and resilient 2027.”',
+          insideCaption: 'From village outreach to national strategy—thank you for standing together in the spirit of Solesolevaki.',
+          insidePhotos: [
+            { src: 'assets/solesolevaki-1.jpg', alt: 'Village Solesolevaki community awardees' }
+          ]
         }
       };
 
-      let currentSample = 1;
+      let currentSample = 4;
       let is3DOpen = false;
 
       const frontPhotoImg = document.getElementById('front-photo-img');
@@ -1136,8 +1403,9 @@
       function renderSample(id) {
         currentSample = Number(id);
         const s = SAMPLES[currentSample];
-        document.body.classList.remove('sample-1', 'sample-2', 'sample-3');
+        document.body.classList.remove('sample-1', 'sample-2', 'sample-3', 'sample-4', 'sample-5', 'sample-6', 'fullbleed-mode');
         document.body.classList.add('sample-' + currentSample);
+        if (s.fullBleed) document.body.classList.add('fullbleed-mode');
         sampleBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.sample) === currentSample));
 
         frontPhotoImg.src = s.frontPhoto;
@@ -1274,8 +1542,8 @@
         }
       });
 
-      // Initialize Sample 1
-      renderSample(1);
+      // Initialize Full-Bleed Sample 4 by default
+      renderSample(4);
     })();
   </script>
 </body>

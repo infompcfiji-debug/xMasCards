@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Automated one-command deployment for Ministry of Policing & Communications Greeting Cards.
   Pushes updates to BOTH GitHub (GitHub Pages) and Google Apps Script (GAS via clasp).
